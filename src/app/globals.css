@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #005f4b;
+  --color-forest-deep: #004a3a;
+  --color-lime: #9fe870;
+  --color-mist: #c2dcd0;
+  --color-mist-soft: #eaf3ee;
+  --color-ink: #10231d;
+  --color-moss: #4a5f57;
+  --font-display: var(--font-quicksand);
+  --font-sans: var(--font-jakarta);
+}
+
+@layer base {
+  html { scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-white font-sans text-ink antialiased; }
+  h1, h2, h3 { @apply font-display text-balance; }
+  p { @apply text-pretty; }
+  :focus-visible { outline: 3px solid var(--color-forest); outline-offset: 3px; border-radius: 6px; }
+  .on-forest :focus-visible { outline-color: var(--color-lime); }
+  button, summary, select { cursor: pointer; }
+  dialog { margin: auto; }
+  dialog::backdrop { background: rgb(0 40 32 / 0.6); }
+}
+
+@utility wrap { width: 100%; max-width: 84rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 3.5rem); }
+@utility headline { font-size: clamp(2.125rem, 1.2rem + 3.9vw, 4.5rem); line-height: 1.04; letter-spacing: -0.035em; font-weight: 400; }
+@utility money { font-variant-numeric: tabular-nums; }
+
+/* The savings round stays in view while its first contributions scroll in, on screens tall enough
+   to show all of it. Keep this query in step with PINNED in savings-round.tsx. */
+@media (prefers-reduced-motion: no-preference) and (min-height: 780px), (prefers-reduced-motion: no-preference) and (min-width: 768px) and (min-height: 620px) {
+  .js .round-track { height: 240svh; }
+  .js .round-stage { position: sticky; top: 0; min-height: 100svh; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
