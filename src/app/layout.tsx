@@ -5,6 +5,7 @@ import { Dialogs } from "@/components/dialogs";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { QrCode } from "@/components/qr-code";
+import { RevealOnScroll } from "@/components/reveal";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -37,6 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <Dialogs qr={<QrCode className="size-40" />} />
         <CookieConsent />
+        <RevealOnScroll />
       </body>
     </html>
   );

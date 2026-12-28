@@ -22,7 +22,7 @@ export function DownloadSection() {
           <Gathering />
         </div>
       </div>
-      <div className="cloth h-16 md:h-24" aria-hidden />
+      <div className="weave h-16 md:h-24" data-reveal aria-hidden />
     </section>
   );
 }

@@ -13,7 +13,7 @@ export function ArticleCover({ slug, className = "" }: { slug: string; className
   return (
     <div className={`flex flex-col overflow-hidden rounded-3xl ${box} ${className}`}>
       <div className="cloth h-1/6 shrink-0" aria-hidden />
-      <Crowd people={people} className="mt-auto px-6 *:max-w-52" />
+      <Crowd people={people} className="cover mt-auto px-6 *:max-w-52 *:translate-y-[8%]" />
     </div>
   );
 }

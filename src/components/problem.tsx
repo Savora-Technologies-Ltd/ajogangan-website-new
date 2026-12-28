@@ -33,19 +33,19 @@ export function Problem() {
       </div>
 
       <div className="pages mt-14 grid gap-6 md:grid-cols-2 md:gap-0">
-        <figure className="relative z-10 -rotate-2 rounded-sm bg-[#fdfdf6] px-6 pb-8 pt-5 shadow-[0_14px_40px_-18px_rgb(16_35_29/0.45)] [background-image:linear-gradient(to_right,transparent_2.9rem,#e8a5a5_2.9rem,#e8a5a5_3rem,transparent_3rem),repeating-linear-gradient(transparent_0_2.9rem,#cfdfe6_2.9rem_3rem)] md:mr-6 md:px-10">
+        <figure data-reveal className="relative z-10 -rotate-2 rounded-sm bg-[#fdfdf6] px-6 pb-8 pt-5 shadow-[0_14px_40px_-18px_rgb(16_35_29/0.45)] [background-image:linear-gradient(to_right,transparent_2.9rem,#e8a5a5_2.9rem,#e8a5a5_3rem,transparent_3rem),repeating-linear-gradient(transparent_0_2.9rem,#cfdfe6_2.9rem_3rem)] md:mr-6 md:px-10">
           <figcaption className="h-12 pl-8 font-display text-2xl font-medium leading-[3rem] md:pl-4">{notebook.title}</figcaption>
           <ul className="pl-8 font-display text-xl md:pl-4 md:text-2xl">
             {notebook.lines.map((line, i) => (
               <li key={line.text} className={`flex h-12 items-center gap-4 whitespace-nowrap ${skew[i]}`}>
-                <span className={i === 3 ? "line-through decoration-2" : ""}>{line.text}</span>
+                <span className={i === 3 ? "strike relative after:absolute after:inset-x-0 after:top-[55%] after:h-0.5 after:origin-left after:bg-current" : ""}>{line.text}</span>
                 <span className="text-base text-[#8a2f2f] md:text-lg">{line.mark}</span>
               </li>
             ))}
           </ul>
           <p className="mt-3 rotate-2 pl-16 font-display text-xl font-semibold text-[#8a2f2f] md:text-2xl">{notebook.footnote}</p>
         </figure>
-        <figure className="record rounded-2xl bg-ink p-6 text-white md:p-9">
+        <figure data-reveal className="record rounded-2xl bg-ink p-6 text-white md:p-9">
           <figcaption className="flex items-center justify-between gap-4">
             <span className="font-display text-2xl font-bold tracking-tight md:text-3xl">{record.title}</span>
             <span className="shrink-0 whitespace-nowrap rounded-full bg-white/15 px-3.5 py-1.5 text-sm font-semibold">{record.status}</span>

@@ -24,14 +24,14 @@ export function Products() {
   useGSAP(
     () => {
       gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.from(".seat", { scale: 0, duration: 0.5, ease: "back.out(1.6)", stagger: 0.07, scrollTrigger: { trigger: ".seats", start: "top 85%", once: true } });
+        gsap.from(".seat", { scale: 0.8, autoAlpha: 0, duration: 0.45, ease: "power3.out", stagger: { amount: 0.4, ease: "power1.out" }, scrollTrigger: { trigger: ".seats", start: "top 85%", once: true } });
       });
     },
     { scope: root },
   );
 
   const days = Array.from({ length: 28 }, (_, i) => (rhythm === "Daily" ? true : rhythm === "Weekly" ? i % 7 === 0 : i === 0));
-  const chip = "cursor-pointer rounded-full border-2 border-forest px-4 py-2.5 text-sm font-semibold has-checked:border-forest has-checked:bg-forest has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-forest";
+  const chip = "cursor-pointer rounded-full border-2 border-forest px-4 py-2.5 text-sm font-semibold transition-colors duration-200 has-checked:border-forest has-checked:bg-forest has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-forest";
 
   return (
     <section ref={root} className="wrap py-24 md:py-36">
@@ -44,7 +44,7 @@ export function Products() {
           <div className="seats" aria-hidden>
             <div className="flex -space-x-3">
               {(["sade", "bayo", "amaka", "chidi", "halima", "dayo", "ife"] as const).map((person) => (
-                <span key={person} className={`seat aspect-square w-full max-w-24 overflow-hidden rounded-full border-4 border-forest ${ground[person]}`}><Face person={person} className="size-full" /></span>
+                <span key={person} className={`seat greet aspect-square w-full max-w-24 overflow-hidden rounded-full border-4 border-forest ${ground[person]}`}><Face person={person} className="size-full" /></span>
               ))}
               <span className="seat grid aspect-square w-full max-w-24 place-items-center rounded-full border-3 border-dashed border-lime bg-forest text-3xl font-semibold text-lime">+</span>
             </div>
@@ -56,7 +56,7 @@ export function Products() {
           <Copy item={products.ajou} />
           <div>
             <div className="grid grid-cols-7 gap-1.5" aria-hidden>
-              {days.map((on, i) => <span key={i} className={`h-6 rounded-md transition-colors duration-300 ${on ? "bg-forest" : "bg-forest/15"}`} />)}
+              {days.map((on, i) => <span key={i} style={{ transitionDelay: `${((i % 7) + Math.floor(i / 7)) * 18}ms` }} className={`h-6 rounded-md transition-colors duration-200 ${on ? "bg-forest" : "bg-forest/15"}`} />)}
             </div>
             <fieldset className="mt-5 flex flex-wrap gap-2">
               <legend className="sr-only">How often to save</legend>
@@ -74,7 +74,7 @@ export function Products() {
             <div className="mt-3 h-5 overflow-hidden rounded-full bg-white/15" role="progressbar" aria-label="Example savings goal" aria-valuemin={0} aria-valuemax={GOAL} aria-valuenow={saved}>
               <div className="h-full w-full origin-left rounded-full bg-lime transition-transform duration-500 ease-out" style={{ transform: `translateX(${(saved / GOAL - 1) * 100}%)` }} />
             </div>
-            <button type="button" className="mt-5 h-11 rounded-full bg-lime px-5 text-sm font-bold text-ink hover:bg-white" onClick={() => setSaved(saved >= GOAL ? 0 : saved + STEP)}>
+            <button type="button" className="press mt-5 h-11 rounded-full bg-lime px-5 text-sm font-bold text-ink hover:bg-white" onClick={() => setSaved(saved >= GOAL ? 0 : saved + STEP)}>
               {saved >= GOAL ? "Goal reached. Start again" : `Add ${naira(STEP)}`}
             </button>
           </div>
@@ -88,10 +88,10 @@ export function Products() {
               <input id="lock" type="range" min={1} max={12} value={months} onChange={(event) => setMonths(Number(event.target.value))} aria-valuetext={`${months} ${months === 1 ? "month" : "months"}`} className="mt-3 block h-8 w-full max-w-sm accent-forest" />
             </div>
           </div>
-          <svg viewBox="0 0 160 160" className="size-36 justify-self-center lg:size-48" aria-hidden>
+          <svg viewBox="0 0 160 160" data-reveal className="size-36 justify-self-center lg:size-48" aria-hidden>
             <circle cx="80" cy="80" r="70" fill="none" stroke="#fff" strokeWidth="14" />
             <circle cx="80" cy="80" r="70" fill="none" stroke="#005f4b" strokeWidth="14" strokeLinecap="round" pathLength={12} strokeDasharray={`${months} 12`} transform="rotate(-90 80 80)" className="transition-[stroke-dasharray] duration-300" />
-            <path d="M64 76V65a16 16 0 0 1 32 0v11" fill="none" stroke="#10231d" strokeWidth="7" />
+            <path className="shackle" d="M64 80V65a16 16 0 0 1 32 0v15" fill="none" stroke="#10231d" strokeWidth="7" />
             <rect x="54" y="75" width="52" height="38" rx="9" fill="#10231d" /><circle cx="80" cy="94" r="5" fill="#9fe870" />
           </svg>
         </article>

@@ -22,7 +22,7 @@ export function FormEnd({ status, consent, failure, label, sending }: { status: 
         {consent} <Link href="/privacy-policy/" className="font-medium text-forest underline underline-offset-2">privacy policy</Link>.
       </p>
       <div role="alert">{status === "failed" && <p className="rounded-xl border border-red-700 p-4 font-medium text-red-700">{failure}</p>}</div>
-      <button type="submit" aria-disabled={status === "sending"} className="h-13 w-full rounded-full bg-forest px-6 font-semibold text-white hover:bg-forest-deep aria-disabled:opacity-70">
+      <button type="submit" aria-disabled={status === "sending"} className="press h-13 w-full rounded-full bg-forest px-6 font-semibold text-white hover:bg-forest-deep aria-disabled:opacity-70">
         {status === "sending" ? sending : label}
       </button>
     </>

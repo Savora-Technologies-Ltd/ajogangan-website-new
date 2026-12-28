@@ -37,16 +37,17 @@ export function Header() {
           </ul>
         </nav>
         <div className="flex items-center gap-1">
-          <DownloadButton className="flex h-12 items-center whitespace-nowrap rounded-full bg-forest px-4 text-[0.9375rem] max-[359px]:px-3 sm:px-5 font-semibold text-white hover:bg-forest-deep">{hero.download}</DownloadButton>
+          <DownloadButton className="press flex h-12 items-center whitespace-nowrap rounded-full bg-forest px-4 text-[0.9375rem] max-[359px]:px-3 sm:px-5 font-semibold text-white hover:bg-forest-deep">{hero.download}</DownloadButton>
           <button ref={toggle} type="button" className="grid size-12 place-items-center rounded-full hover:bg-mist-soft md:hidden" aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(!open)}>
             <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
             <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
-              <path d={open ? "M6 6l12 12M18 6 6 18" : "M4 8h16M4 16h16"} />
+              <path d="M4 12h16" className={`origin-center transition-transform duration-200 ease-out ${open ? "rotate-45" : "-translate-y-1"}`} />
+              <path d="M4 12h16" className={`origin-center transition-transform duration-200 ease-out ${open ? "-rotate-45" : "translate-y-1"}`} />
             </svg>
           </button>
         </div>
       </div>
-      <nav id="mobile-nav" aria-label="Main" hidden={!open} className="border-t border-forest/12 p-2 md:hidden">
+      <nav id="mobile-nav" aria-label="Main" hidden={!open} className="menu border-t border-forest/12 p-2 md:hidden">
         <ul>
           {nav.map((item) => (
             <li key={item.href}>

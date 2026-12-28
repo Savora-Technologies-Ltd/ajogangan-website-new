@@ -26,7 +26,7 @@ export function CookieConsent() {
     setReopened(false);
     if (withdrawn) location.reload(); // the only way to stop scripts that already loaded
   };
-  const button = "h-11 flex-1 rounded-full border border-forest px-5 font-semibold text-forest hover:bg-mist-soft";
+  const button = "press h-11 flex-1 rounded-full border border-forest px-5 font-semibold text-forest hover:bg-mist-soft";
   return (
     <section aria-label="Cookie choices" className="fixed inset-x-3 bottom-3 z-40 rounded-3xl border border-forest/15 bg-white p-4 shadow-[0_10px_40px_-12px_rgb(0_74_58/0.5)] sm:left-auto sm:right-5 sm:w-96 sm:p-5">
       <p className="text-sm">

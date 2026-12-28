@@ -37,7 +37,7 @@ export function WaitlistButton({ children, className }: { children: React.ReactN
 
 // TODO: swap for Google's and Apple's official badge artwork. The files on the live site are only 50px tall.
 export function StoreBadges({ className = "" }: { className?: string }) {
-  const badge = "flex h-14 items-center gap-3 rounded-xl border border-white/25 bg-black px-4 text-left text-white hover:bg-ink";
+  const badge = "press flex h-14 items-center gap-3 rounded-xl border border-white/25 bg-black px-4 text-left text-white hover:bg-ink";
   return (
     <div className={`flex flex-wrap gap-3 ${className}`}>
       <a href={site.stores.google} className={badge} onClick={() => track("store_click", { store: "google" })}>

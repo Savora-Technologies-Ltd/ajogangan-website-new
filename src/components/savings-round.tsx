@@ -99,7 +99,7 @@ export function SavingsRound() {
         ? { title: `The payout is waiting for ${late}`, text: `9 of 10 have paid. The pot is held until ${late}’s contribution comes in.` }
         : { title: `${paid} of ${N} have paid`, text: `It is ${name}’s turn to receive, and ${name} still contributes like everyone else.` };
 
-  const action = "flex h-12 items-center rounded-full bg-lime px-6 font-semibold text-ink hover:bg-white aria-disabled:bg-white/15 aria-disabled:text-white/90";
+  const action = "press flex h-12 items-center rounded-full bg-lime px-6 font-semibold text-ink hover:bg-white aria-disabled:bg-white/15 aria-disabled:text-white/90";
 
   return (
     <section id="how-it-works" ref={root} className="on-forest bg-forest text-white">
@@ -121,11 +121,11 @@ export function SavingsRound() {
                     const done = hasPaid.has(i);
                     return (
                       <li key={member} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `${x}%`, top: `${y}%` }}>
-                        <span className="relative block size-14 lg:size-22">
+                        <span className={`relative block size-14 lg:size-22 ${sent && isReceiver ? "received" : ""}`}>
                           <span className={`block size-full overflow-hidden rounded-full ring-offset-forest transition-[background-color,opacity] duration-300 ${isReceiver ? "bg-lime ring-4 ring-lime ring-offset-2" : done ? ground[asPerson(member)] : "bg-white/15"} ${done || isReceiver ? "" : "opacity-50"}`}>
-                            <Face person={asPerson(member)} className="size-full" />
+                            <Face person={asPerson(member)} className={`size-full ${done ? "paid-hop" : ""}`} />
                           </span>
-                          <span className={`absolute -right-0.5 -top-0.5 grid size-5 place-items-center rounded-full bg-white text-forest transition-transform duration-300 lg:size-7 ${done ? "scale-100" : "scale-0"}`} aria-hidden>
+                          <span className={`absolute -right-0.5 -top-0.5 grid size-5 place-items-center rounded-full bg-white text-forest transition-[scale,opacity] duration-250 ease-out lg:size-7 ${done ? "scale-100" : "scale-60 opacity-0"}`} aria-hidden>
                             <svg viewBox="0 0 16 16" className="size-3 lg:size-4" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m3 8.5 3.2 3L13 4.5" /></svg>
                           </span>
                           <span className={`absolute left-1/2 top-[84%] -translate-x-1/2 rounded-lg px-1.5 py-0.5 text-center text-[0.6875rem] font-semibold leading-tight lg:px-2.5 lg:py-1 lg:text-sm lg:leading-tight ${isReceiver ? "bg-lime text-ink" : "bg-white text-ink"}`}>
@@ -164,7 +164,7 @@ export function SavingsRound() {
                   <legend className="sr-only">{round.organiserQuestion}</legend>
                   <span className="mr-1 hidden text-mist lg:inline" aria-hidden>{round.organiserQuestion}</span>
                   {(Object.keys(round.organiserOptions) as Role[]).map((key) => (
-                    <label key={key} className="cursor-pointer rounded-full border border-transparent px-3 py-2.5 has-checked:border-mist has-focus-visible:outline-3 has-focus-visible:outline-lime">
+                    <label key={key} className="cursor-pointer rounded-full border border-transparent px-3 py-2.5 transition-colors duration-200 has-checked:border-mist has-focus-visible:outline-3 has-focus-visible:outline-lime">
                       <input type="radio" name="organiser" value={key} checked={role === key} onChange={() => setRole(key)} className="sr-only" />
                       {round.organiserOptions[key]}
                     </label>

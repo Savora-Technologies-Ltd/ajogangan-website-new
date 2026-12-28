@@ -13,14 +13,14 @@ export default function About() {
         <div className="max-w-[60ch] space-y-4 text-lg text-moss">{about.text.map((p) => <p key={p}>{p}</p>)}</div>
       </section>
       <section className="on-forest bg-forest text-white">
-        <div className="cloth h-16 md:h-24" aria-hidden />
+        <div className="weave h-16 md:h-24" data-reveal aria-hidden />
         <div className="wrap grid lg:grid-cols-[1.5fr_1fr] lg:gap-12">
           <dl className="space-y-14 py-16 md:py-24">
             {[about.vision, about.mission].map((item) => (
               <div key={item.title}><dt className="text-lg text-mist">{item.title}</dt><dd className="mt-3 text-balance font-display text-3xl font-bold leading-[1.1] tracking-tight md:text-5xl">{item.text}</dd></div>
             ))}
           </dl>
-          <Crowd people={["gozie", "jide", "efe"]} className="self-end" />
+          <div className="self-end" data-reveal><Crowd people={["gozie", "jide", "efe"]} /></div>
         </div>
       </section>
       <section className="wrap py-24 md:py-32">

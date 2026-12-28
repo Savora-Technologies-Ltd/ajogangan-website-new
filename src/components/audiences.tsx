@@ -19,7 +19,7 @@ export function Audiences() {
           {audiences.items.map((item, i) => (
             <li key={item.name} className="border-b-2 border-ink/15">
               <button type="button" aria-pressed={i === active} onClick={() => setActive(i)} className="group flex w-full items-start gap-5 py-5 text-left md:py-6">
-                <span className={`mt-1.5 size-5 shrink-0 rounded-full border-2 border-forest transition-colors md:mt-2.5 ${i === active ? "bg-forest" : "group-hover:bg-white"}`} aria-hidden />
+                <span className={`mt-1.5 size-5 shrink-0 rounded-full border-2 border-forest transition-colors duration-200 md:mt-2.5 ${i === active ? "bg-forest" : "group-hover:bg-white"}`} aria-hidden />
                 <span>
                   <span className="block font-display text-2xl font-bold tracking-tight md:text-4xl">{item.name}</span>
                   <span className="mt-1.5 block">{item.text}</span>
@@ -41,8 +41,8 @@ function Example({ index }: { index: number }) {
   return (
     <>
       <div className="overflow-hidden rounded-3xl bg-forest text-white">
-        <Crowd people={casts[index]} className="h-44 bg-lime px-6 pt-5 *:max-w-39 md:h-56 md:*:max-w-51" />
-        <div className="p-7 md:p-9">
+        <Crowd key={index} people={casts[index]} className="swap-people h-44 bg-lime px-6 pt-5 *:max-w-39 md:h-56 md:*:max-w-51" />
+        <div key={`text-${index}`} className="swap-text p-7 md:p-9">
         <h3 className="text-3xl font-bold tracking-tight">{example.title}</h3>
         <dl className="mt-6 divide-y divide-mist/25">
           {example.rows.map(([label, value]) => (

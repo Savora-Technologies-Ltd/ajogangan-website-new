@@ -44,7 +44,11 @@ const people = {
   sade: {s:3,hair:'bun',top:W,t2:F,ear:F},
   tobi: {s:1,hair:'afro',top:F,t2:W,glasses:W},
 };
-for (const [name, look] of Object.entries(people)) writeFileSync(`public/art/faces/${name}.svg`, face(look));
+for (const [name, look] of Object.entries(people)) {
+  writeFileSync(`public/art/faces/${name}.svg`, face(look));
+  // The same person with their eyes the other way, shown for a moment when they blink or look up.
+  writeFileSync(`public/art/faces/${name}-blink.svg`, face({ ...look, closed: !look.closed }));
+}
 // Taller versions for the back row of a crowd, so their clothes continue behind the people in front.
 for (const name of ["bayo", "halima", "dayo"]) writeFileSync(`public/art/faces/${name}-tall.svg`, face(people[name]).replace('viewBox="0 0 200 200" width="200" height="200"', 'viewBox="0 0 200 300" width="200" height="300"').replace(/<path d="M14 210/, `<rect x="14" y="205" width="172" height="95" fill="${people[name].top}"/>$&`));
 writeFileSync("public/art/cloth.svg", cloth(1280, 640, 77, [F, L, D, M, G], 64));
