@@ -1,16 +1,21 @@
 import { articles } from "@/content/articles";
-import { CircleMark } from "./circle-mark";
+import { Crowd, type Person } from "./face";
 
-// Drawn covers in the brand's circle motif, in place of the stock photos on the old site.
-const looks = [
-  { box: "bg-forest", count: 10, active: 2, base: "#0b6d57", centre: "#c2dcd0" },
-  { box: "bg-mist", count: 5, active: 1, base: "#005f4b", centre: undefined },
-  { box: "bg-mist-soft", count: 7, active: 4, base: "#c2dcd0", centre: "#005f4b" },
+// Drawn covers, in place of the stock photos on the old site.
+const looks: { box: string; people: Person[] }[] = [
+  { box: "bg-lime", people: ["amaka", "dayo", "halima"] },
+  { box: "bg-mist", people: ["efe", "ife"] },
+  { box: "bg-forest-mid", people: ["jide", "sade", "gozie"] },
 ];
 
 export function ArticleCover({ slug, className = "" }: { slug: string; className?: string }) {
-  const { box, ...circle } = looks[Math.max(0, articles.findIndex((a) => a.slug === slug)) % looks.length];
-  return <div className={`grid place-items-center overflow-hidden rounded-[2rem] ${box} ${className}`}><CircleMark {...circle} className="h-full max-h-96 w-auto max-w-full p-4" /></div>;
+  const { box, people } = looks[Math.max(0, articles.findIndex((a) => a.slug === slug)) % looks.length];
+  return (
+    <div className={`flex flex-col overflow-hidden rounded-3xl ${box} ${className}`}>
+      <div className="cloth h-1/6 shrink-0" aria-hidden />
+      <Crowd people={people} className="mt-auto px-6 *:max-w-52" />
+    </div>
+  );
 }
 
 export function ArticleDate({ date }: { date: string }) {

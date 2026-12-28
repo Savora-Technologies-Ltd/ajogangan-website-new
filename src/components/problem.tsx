@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { problem } from "@/content/site";
+import { asPerson, Face, ground } from "./face";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -24,10 +25,11 @@ export function Problem() {
   );
   const { notebook, record } = problem;
   return (
-    <section ref={root} className="wrap overflow-x-clip py-24 md:py-36">
+    <section ref={root} className="overflow-x-clip bg-lime">
+      <div className="wrap py-24 md:py-32">
       <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr] lg:items-end lg:gap-16">
         <h2 className="headline">{problem.headline.map((line) => <span key={line} className="block">{line}</span>)}</h2>
-        <p className="max-w-[60ch] text-lg text-moss">{problem.text}</p>
+        <p className="max-w-[60ch] text-lg">{problem.text}</p>
       </div>
 
       <div className="pages mt-14 grid gap-6 md:grid-cols-2 md:gap-0">
@@ -43,33 +45,35 @@ export function Problem() {
           </ul>
           <p className="mt-3 rotate-2 pl-16 font-display text-xl font-semibold text-[#8a2f2f] md:text-2xl">{notebook.footnote}</p>
         </figure>
-        <figure className="record rounded-3xl bg-mist-soft p-6 md:p-9">
+        <figure className="record rounded-2xl bg-ink p-6 text-white md:p-9">
           <figcaption className="flex items-center justify-between gap-4">
-            <span className="font-display text-2xl font-medium">{record.title}</span>
-            <span className="rounded-full bg-forest px-3.5 py-1.5 text-sm font-semibold text-white">{record.status}</span>
+            <span className="font-display text-2xl font-bold tracking-tight md:text-3xl">{record.title}</span>
+            <span className="shrink-0 whitespace-nowrap rounded-full bg-white/15 px-3.5 py-1.5 text-sm font-semibold">{record.status}</span>
           </figcaption>
-          <ul className="mt-4 divide-y divide-forest/15">
+          <ul className="mt-4 divide-y divide-white/15">
             {record.rows.map((row) => (
-              <li key={row.name} className="grid h-13 grid-cols-[1fr_auto_6rem] items-center gap-4">
-                <span className="font-medium">{row.name}</span>
+              <li key={row.name} className="grid h-17 grid-cols-[3rem_1fr_auto_5.25rem] items-center gap-3 md:gap-4">
+                <span className={`size-12 overflow-hidden rounded-xl ${ground[asPerson(row.name)]}`}><Face person={asPerson(row.name)} className="size-full" /></span>
+                <span className="font-semibold">{row.name}</span>
                 <span className="money">{row.amount}</span>
-                <span className={`text-right text-sm font-semibold ${row.state === "Paid" ? "text-forest" : "text-ink"}`}>{row.state}</span>
+                <span className={`text-right text-sm font-semibold ${row.state === "Paid" ? "text-lime" : "text-white"}`}>{row.state}</span>
               </li>
             ))}
           </ul>
-          <p className="mt-4 inline-block rounded-full bg-lime px-4 py-2 text-sm font-semibold">{record.footnote}</p>
+          <p className="mt-4 inline-block rounded-full bg-lime px-4 py-2 text-sm font-semibold text-ink">{record.footnote}</p>
         </figure>
       </div>
-      <p className="mt-6 text-sm text-moss">{problem.exampleNote}</p>
+      <p className="mt-6 text-sm">{problem.exampleNote}</p>
 
-      <dl className="mt-12 border-t border-forest/20">
+      <dl className="mt-12 border-t-2 border-ink">
         {problem.pairs.map((pair) => (
-          <div key={pair.before} className="grid gap-1 border-b border-forest/20 py-5 md:grid-cols-2 md:gap-10 md:py-6">
-            <dt className="font-display text-xl text-moss md:text-2xl">{pair.before}</dt>
-            <dd className="font-display text-xl font-semibold text-forest md:text-2xl">{pair.after}</dd>
+          <div key={pair.before} className="grid gap-1 border-b-2 border-ink/15 py-5 md:grid-cols-2 md:gap-10 md:py-6">
+            <dt className="font-display text-xl font-medium text-forest-deep md:text-2xl">{pair.before}</dt>
+            <dd className="font-display text-xl font-bold text-ink md:text-2xl">{pair.after}</dd>
           </div>
         ))}
       </dl>
+      </div>
     </section>
   );
 }

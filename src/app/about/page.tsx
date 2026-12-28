@@ -1,4 +1,4 @@
-import { CircleMark } from "@/components/circle-mark";
+import { Crowd } from "@/components/face";
 import { DownloadSection } from "@/components/download-section";
 import { about, problem } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
@@ -12,14 +12,15 @@ export default function About() {
         <h1 className="headline">{about.headline}</h1>
         <div className="max-w-[60ch] space-y-4 text-lg text-moss">{about.text.map((p) => <p key={p}>{p}</p>)}</div>
       </section>
-      <section className="px-3 md:px-5">
-        <div className="relative overflow-hidden rounded-[2.5rem] bg-forest text-white">
-          <CircleMark count={8} active={5} className="absolute -bottom-32 -right-24 w-[34rem] max-lg:hidden" />
-          <dl className="relative space-y-14 p-7 py-14 md:p-14 md:py-20 lg:max-w-[62%] lg:px-20">
+      <section className="on-forest bg-forest text-white">
+        <div className="cloth h-16 md:h-24" aria-hidden />
+        <div className="wrap grid lg:grid-cols-[1.5fr_1fr] lg:gap-12">
+          <dl className="space-y-14 py-16 md:py-24">
             {[about.vision, about.mission].map((item) => (
-              <div key={item.title}><dt className="text-lg text-mist">{item.title}</dt><dd className="mt-3 text-balance font-display text-3xl leading-tight tracking-tight md:text-4xl">{item.text}</dd></div>
+              <div key={item.title}><dt className="text-lg text-mist">{item.title}</dt><dd className="mt-3 text-balance font-display text-3xl font-bold leading-[1.1] tracking-tight md:text-5xl">{item.text}</dd></div>
             ))}
           </dl>
+          <Crowd people={["gozie", "jide", "efe"]} className="self-end" />
         </div>
       </section>
       <section className="wrap py-24 md:py-32">

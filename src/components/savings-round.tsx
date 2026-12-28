@@ -5,13 +5,14 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { round } from "@/content/site";
+import { asPerson, Face, ground } from "./face";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const N = round.members.length;
 const naira = (n: number) => `₦${n.toLocaleString("en-NG")}`;
 const POT = N * round.contribution;
-const RADIUS = 41;
+const RADIUS = 40;
 const PINNED = "(min-height: 780px), (min-width: 768px) and (min-height: 620px)";
 const spot = (i: number) => {
   const angle = (i / N) * Math.PI * 2;
@@ -112,7 +113,7 @@ export function SavingsRound() {
 
             <div className="round-ring relative mx-auto w-[min(100%,40svh,34rem)] min-w-72 md:row-span-2 md:w-[min(100%,72svh)]">
               <div className="relative aspect-square">
-                <div className="absolute inset-[9%] rounded-full border border-mist/30" aria-hidden />
+                <div className="absolute inset-[10%] rounded-full border-2 border-dashed border-mist/40" aria-hidden />
                 <ol aria-label={`Round ${receiver + 1}: members and payments`}>
                   {round.members.map((member, i) => {
                     const { x, y } = spot(i);
@@ -120,12 +121,17 @@ export function SavingsRound() {
                     const done = hasPaid.has(i);
                     return (
                       <li key={member} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `${x}%`, top: `${y}%` }}>
-                        <span className={`relative grid size-13 place-items-center rounded-full border-2 text-[0.6875rem] font-semibold transition-colors duration-300 md:size-18 md:text-sm ${isReceiver ? "border-lime bg-lime text-ink" : done ? "border-mist bg-mist text-ink" : "border-dashed border-mist/70 bg-forest text-white"}`}>
-                          {member}
-                          <span className={`absolute -right-0.5 -top-0.5 grid size-5 place-items-center rounded-full bg-white text-forest transition-transform duration-300 md:size-6 ${done ? "scale-100" : "scale-0"}`} aria-hidden>
-                            <svg viewBox="0 0 16 16" className="size-3" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m3 8.5 3.2 3L13 4.5" /></svg>
+                        <span className="relative block size-14 lg:size-22">
+                          <span className={`block size-full overflow-hidden rounded-full ring-offset-forest transition-[background-color,opacity] duration-300 ${isReceiver ? "bg-lime ring-4 ring-lime ring-offset-2" : done ? ground[asPerson(member)] : "bg-white/15"} ${done || isReceiver ? "" : "opacity-50"}`}>
+                            <Face person={asPerson(member)} className="size-full" />
                           </span>
-                          {role === "slot" && i === 1 && <span className="absolute -bottom-2.5 rounded-full bg-white px-1.5 py-0.5 text-[0.6875rem] leading-none text-forest">Organiser</span>}
+                          <span className={`absolute -right-0.5 -top-0.5 grid size-5 place-items-center rounded-full bg-white text-forest transition-transform duration-300 lg:size-7 ${done ? "scale-100" : "scale-0"}`} aria-hidden>
+                            <svg viewBox="0 0 16 16" className="size-3 lg:size-4" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m3 8.5 3.2 3L13 4.5" /></svg>
+                          </span>
+                          <span className={`absolute left-1/2 top-[84%] -translate-x-1/2 rounded-lg px-1.5 py-0.5 text-center text-[0.6875rem] font-semibold leading-tight lg:px-2.5 lg:py-1 lg:text-sm lg:leading-tight ${isReceiver ? "bg-lime text-ink" : "bg-white text-ink"}`}>
+                            {member}
+                            {role === "slot" && i === 1 && <span className="block font-medium text-forest lg:text-xs">Organiser</span>}
+                          </span>
                         </span>
                         <span className="sr-only">{isReceiver ? ", receiving this round" : ""}{done ? ", paid" : ", not paid yet"}</span>
                       </li>
@@ -134,8 +140,8 @@ export function SavingsRound() {
                 </ol>
                 <div className="absolute inset-[27%] grid place-content-center text-center">
                   <p className="text-xs text-mist md:text-sm">{sent ? "Paid out" : "In the pot"}</p>
-                  <p className="money text-xl font-semibold tracking-tight md:text-4xl">{naira(sent ? POT : paid * round.contribution)}</p>
-                  {role === "manage" && <p className="mx-auto mt-1.5 rounded-full bg-white px-2 py-1 text-[0.6875rem] font-semibold leading-none text-forest md:text-xs">Organiser manages</p>}
+                  <p className="money text-2xl font-bold tracking-tight md:text-5xl">{naira(sent ? POT : paid * round.contribution)}</p>
+                  {role === "manage" && <p className="mx-auto mt-1.5 rounded-full bg-white px-2 py-1 text-[0.6875rem] font-semibold leading-none text-forest lg:text-xs">Organiser manages</p>}
                 </div>
                 <div ref={chip} className="invisible absolute inset-0 m-auto grid h-10 w-28 place-items-center rounded-full bg-lime text-sm font-bold text-ink" aria-hidden>{naira(POT)}</div>
               </div>
@@ -143,7 +149,7 @@ export function SavingsRound() {
 
             <div className="md:self-start">
               <div aria-live={engaged ? "polite" : "off"} className="min-h-[5.75rem] md:min-h-28">
-                <p className="font-display text-xl font-semibold md:text-3xl">{status.title}</p>
+                <p className="font-display text-xl font-bold tracking-tight md:text-4xl">{status.title}</p>
                 <p className="mt-1 max-w-md text-[0.9375rem] text-mist md:mt-2 md:text-lg">{status.text}</p>
               </div>
               <div className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-4 md:mt-4">
@@ -170,10 +176,10 @@ export function SavingsRound() {
           </div>
         </div>
       </div>
-      <dl className="wrap grid gap-x-10 gap-y-8 border-t border-mist/25 pb-20 pt-12 sm:grid-cols-2 lg:grid-cols-4">
+      <dl className="wrap grid gap-x-10 gap-y-8 pb-24 pt-10 sm:grid-cols-2 lg:grid-cols-4">
         {round.rules.map((rule) => (
           <div key={rule.title}>
-            <dt className="font-display text-xl font-semibold">{rule.title}</dt>
+            <dt className="font-display text-2xl font-bold tracking-tight">{rule.title}</dt>
             <dd className="mt-2 text-mist">{rule.text}</dd>
           </div>
         ))}

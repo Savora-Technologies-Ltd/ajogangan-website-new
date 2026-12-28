@@ -17,7 +17,7 @@ export default function Insights() {
             <article className={`group relative ${i === 0 ? "grid gap-6 md:grid-cols-2 md:items-center md:gap-12" : ""}`}>
               <ArticleCover slug={article.slug} className={i === 0 ? "h-72 md:h-96" : "mb-6 h-72"} />
               <div>
-                <h2 className={`font-medium leading-tight tracking-tight ${i === 0 ? "text-3xl md:text-5xl" : "text-2xl md:text-3xl"}`}>
+                <h2 className={`font-bold leading-[1.08] tracking-tight ${i === 0 ? "text-3xl md:text-5xl" : "text-2xl md:text-3xl"}`}>
                   <Link href={`/${article.slug}/`} className="underline-offset-4 after:absolute after:inset-0 group-hover:underline group-hover:decoration-2">{article.title}</Link>
                 </h2>
                 <p className="mb-3 mt-3 max-w-[60ch] text-lg text-moss">{article.description}</p>

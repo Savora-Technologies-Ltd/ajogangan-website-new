@@ -35,7 +35,8 @@ export const hero = {
   download: "Download App",
   waitlist: "Join the Waitlist",
   sceneDescription:
-    "Ten tokens in a circle, one for each member of an Ajo. Each drops a coin into a shared bowl, and the full pot goes to the member whose turn it is.",
+    "Ten illustrated members of an example Ajo. Each pays ₦10,000 into one pot of ₦100,000, and Amaka receives this round.",
+  pot: { label: "In the pot", turn: "Amaka receives this round", note: "Example group" },
 };
 
 export const problem = {

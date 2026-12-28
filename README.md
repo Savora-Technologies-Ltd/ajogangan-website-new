@@ -14,8 +14,7 @@ Next.js (App Router), TypeScript, Tailwind, GSAP and Three.js. Needs Node 20 or 
 - **Spam protection:** hidden field, minimum fill time and a per-server rate limit. Add a limit at the host for heavier protection.
 - **Download QR code:** points to `/download/` on `NEXT_PUBLIC_SITE_URL`, which sends phones to the right store. It works once this site is live at that address.
 - **Fonts:** `src/fonts` holds subsets with Latin letters, common punctuation and ₦. Characters outside that set (such as ẹ, ọ, ṣ) fall back to a system font; re-subset the originals from Google Fonts to add them.
-- **Hero stills:** `public/hero` are frames of the 3D scene. Re-export them if `ajo-circle-scene.ts` changes.
-- **Hero 3D:** skipped with reduced motion, data saver, slow connections, 4 GB of memory or less, 4 cores or fewer, or no hardware WebGL. To preview it anyway, run `localStorage.setItem("hero-3d", "force")` in the console and reload.
+- **People and cloth pattern:** drawn by `scripts/draw-art.mjs` into `public/art`. Edit the script and run `node scripts/draw-art.mjs`. The people are invented characters, so do not present them as customers or testimonials.
 
 ## Putting it online with Vercel
 
