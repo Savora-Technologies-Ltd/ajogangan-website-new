@@ -14,7 +14,7 @@ export default function Contact() {
           <h2 className="text-2xl font-medium">{contact.direct}</h2>
           <dl className="mt-5 space-y-5">
             <div><dt className="text-moss">Call us</dt><dd><a href={`tel:${site.phone.replace(/\s/g, "")}`} className="inline-block py-1 text-xl font-semibold text-forest underline-offset-4 hover:underline">{site.phone}</a></dd></div>
-            {site.email && <div><dt className="text-moss">Email us</dt><dd><a href={`mailto:${site.email}`} className="inline-block py-1 text-xl font-semibold text-forest underline-offset-4 hover:underline">{site.email}</a></dd></div>}
+            {site.email && <div><dt className="text-moss">Email us</dt><dd><a href={`mailto:${site.email}`} className="inline-block py-1 text-lg sm:text-xl font-semibold text-forest underline-offset-4 hover:underline">{site.email.split("@")[0]}<wbr />@{site.email.split("@")[1]}</a></dd></div>}
             <div><dt className="text-moss">Visit us</dt><dd className="mt-1 max-w-sm">{site.address}</dd></div>
           </dl>
         </div>

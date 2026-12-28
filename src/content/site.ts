@@ -13,9 +13,7 @@ export const site = {
   phone: "+234 809 994 5679",
   address:
     "3rd floor, Top Notch Plaza, KM 23 Lekki – Epe Expy, Abraham Adesanya, Eti-Osa, Lagos",
-  // TODO: confirm the support email. The live site shows a misspelled domain and the legal
-  // pages show a different address. Nothing is displayed while this is empty.
-  email: "",
+  email: "support@savoratechnologiesltd.com",
   gtmId: "GTM-PM596XDL",
   stores: {
     google: "https://play.google.com/store/apps/details?id=com.sovora.ajo_app",
