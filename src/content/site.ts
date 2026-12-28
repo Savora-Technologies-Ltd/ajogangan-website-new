@@ -81,7 +81,6 @@ export const round = {
   contribution: 10000,
   organiserQuestion: "Your organiser",
   organiserOptions: { slot: "Takes a slot", manage: "Only manages" },
-  // TODO: confirm the "payout waits" rule. An app image on the live site says the payout "goes out automatically".
   rules: [
     { title: "Everyone contributes, every round", text: "The member receiving the payout pays in too, so the pot is always complete." },
     { title: "The payout waits for the last person", text: "If someone has not paid when the payout is due, it is held until they do." },
