@@ -14,7 +14,7 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "Organization", "@id": `${site.url}/#organization`, name: site.name, url: `${site.url}/`, logo: `${site.url}/brand/logo.svg`, telephone: site.phone, address: site.address, sameAs: Object.values(site.stores) },
+    { "@type": "Organization", "@id": `${site.url}/#organization`, name: site.name, url: `${site.url}/`, logo: `${site.url}/brand/ajogangan-logo.svg`, telephone: site.phone, address: site.address, sameAs: Object.values(site.stores) },
     { "@type": "FAQPage", mainEntity: faq.items.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })) },
   ],
 };

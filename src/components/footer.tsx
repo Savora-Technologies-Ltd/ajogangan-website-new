@@ -8,7 +8,7 @@ export function Footer() {
     <footer className="wrap grid gap-10 pb-28 pt-16 md:grid-cols-[1.2fr_1fr_1.2fr] md:pb-12">
       <div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/brand/wordmark.svg" alt="AjoGangan, The Real Ajo" width={178} height={64} loading="lazy" />
+        <img src="/brand/ajogangan-logo.svg" alt="AjoGangan, The Real Ajo" width={200} height={72} loading="lazy" />
         <p className="mt-4 text-moss">{footer.tagline}</p>
       </div>
       <nav aria-label="Footer">

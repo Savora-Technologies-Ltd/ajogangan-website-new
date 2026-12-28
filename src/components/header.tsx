@@ -22,10 +22,10 @@ export function Header() {
 
   return (
     <header className="sticky top-3 z-40 mx-auto w-[calc(100%-1.5rem)] max-w-4xl rounded-[2rem] border border-forest/12 bg-white shadow-[0_6px_24px_-12px_rgb(0_74_58/0.35)]">
-      <div className="flex h-16 items-center justify-between gap-3 pl-5 pr-2">
+      <div className="flex h-16 items-center justify-between gap-2 pl-3 pr-2 md:pl-4">
         <Link href="/" aria-label="AjoGangan home" className="shrink-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/logo.svg" alt="" width={62} height={38} />
+          <img src="/brand/ajogangan-logo.svg" alt="" width={200} height={72} className="h-auto w-29 max-[359px]:w-22 md:w-37" />
         </Link>
         <nav aria-label="Main" className="hidden md:block">
           <ul className="flex gap-1">
@@ -37,7 +37,7 @@ export function Header() {
           </ul>
         </nav>
         <div className="flex items-center gap-1">
-          <DownloadButton className="flex h-12 items-center rounded-full bg-forest px-5 text-[0.9375rem] font-semibold text-white hover:bg-forest-deep">{hero.download}</DownloadButton>
+          <DownloadButton className="flex h-12 items-center whitespace-nowrap rounded-full bg-forest px-4 text-[0.9375rem] max-[359px]:px-3 sm:px-5 font-semibold text-white hover:bg-forest-deep">{hero.download}</DownloadButton>
           <button ref={toggle} type="button" className="grid size-12 place-items-center rounded-full hover:bg-mist-soft md:hidden" aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(!open)}>
             <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
             <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
