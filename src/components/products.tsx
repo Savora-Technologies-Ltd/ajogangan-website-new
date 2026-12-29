@@ -49,7 +49,7 @@ export function Products() {
               ))}
               <span className="seat grid aspect-square w-full max-w-24 place-items-center rounded-full border-3 border-dashed border-lime bg-forest text-3xl font-semibold text-lime">+</span>
             </div>
-            <p className="mt-4 text-sm text-mist">Example circle: 7 members, 1 slot open</p>
+            <p className="mt-4 text-sm text-mist">Example circle: 7 members, 1 slot open. Portraits are AI-generated.</p>
           </div>
         </article>
 

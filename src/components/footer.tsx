@@ -22,7 +22,7 @@ export function Footer() {
         {site.email && <p><a href={`mailto:${site.email}`} className={link}>{site.email.split("@")[0]}<wbr />@{site.email.split("@")[1]}</a></p>}
         <p className="max-w-xs text-moss">{site.address}</p>
       </address>
-      <p className="border-t border-forest/15 pt-6 text-sm text-moss md:col-span-3">2026 © All rights reserved. Powered by {site.company}</p>
+      <p className="border-t border-forest/15 pt-6 text-sm text-moss md:col-span-3">2026 © All rights reserved. Powered by {site.company}<span className="mt-1 block">{footer.portraits}</span></p>
     </footer>
   );
 }

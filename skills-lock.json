@@ -22,6 +22,14 @@
       "skillPath": ".agents/skills/impeccable/SKILL.md",
       "source": "pbakaus/impeccable",
       "sourceType": "github"
+    },
+    "imagegen": {
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "computedHash": "b7525cee8d8fca1a3ffb1f203b019acf044f141ff62268001f6f9bec10d9eb26",
+      "installMode": "copy",
+      "skillPath": "skills/.system/imagegen/SKILL.md",
+      "source": "openai/skills",
+      "sourceType": "github"
     }
   },
   "version": 2

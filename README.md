@@ -14,7 +14,8 @@ Next.js (App Router), TypeScript, Tailwind, GSAP and Three.js. Needs Node 20 or 
 - **Spam protection:** hidden field, minimum fill time and a per-server rate limit. Add a limit at the host for heavier protection.
 - **Download QR code:** points to `/download/` on `NEXT_PUBLIC_SITE_URL`, which sends phones to the right store. It works once this site is live at that address.
 - **Fonts:** `src/fonts` holds subsets with Latin letters, common punctuation and ₦. Characters outside that set (such as ẹ, ọ, ṣ) fall back to a system font; re-subset the originals from Google Fonts to add them.
-- **People and cloth pattern:** drawn by `scripts/draw-art.mjs` into `public/art`. Edit the script and run `node scripts/draw-art.mjs`. The people are invented characters, so do not present them as customers or testimonials.
+- **People:** AI-generated portraits of invented people, cut out into `public/art/people`. They are not customers. Keep the notes that say so, or replace the files with photos of real people who agreed in writing (same names: `amaka.webp` 480px, `amaka-small.webp` 160px, and `-tall` 480x720 for bayo, halima and dayo).
+- **Drawn people and cloth pattern:** made by `scripts/draw-art.mjs` into `public/art`. Edit the script and run `node scripts/draw-art.mjs`. The people are invented characters, so do not present them as customers or testimonials.
 
 ## Putting it online with Vercel
 

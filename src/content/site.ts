@@ -35,8 +35,8 @@ export const hero = {
   download: "Download App",
   waitlist: "Join the Waitlist",
   sceneDescription:
-    "Ten illustrated members of an example Ajo. Each pays ₦10,000 into one pot of ₦100,000, and Amaka receives this round.",
-  pot: { label: "In the pot", turn: "Amaka receives this round", note: "Example group" },
+    "Ten members of an example Ajo, shown with AI-generated portraits. Each pays ₦10,000 into one pot of ₦100,000, and Amaka receives this round.",
+  pot: { label: "In the pot", turn: "Amaka receives this round", note: "Example group. AI-generated portraits, not real members." },
 };
 
 export const problem = {
@@ -63,7 +63,7 @@ export const problem = {
     ],
     footnote: "Amaka receives this round",
   },
-  exampleNote: "Example records, not real members.",
+  exampleNote: "Example records. Portraits are AI-generated, not real members.",
   pairs: [
     { before: "Manual record keeping", after: "One organised record of every contribution." },
     { before: "Disputes over payouts", after: "Clear payment history and payout tracking." },
@@ -75,7 +75,7 @@ export const problem = {
 export const round = {
   headline: "How a round works",
   text: "Ten members. ₦10,000 each. One pot of ₦100,000 that goes to a different member every round.",
-  exampleNote: "Example group. Names and amounts are for illustration.",
+  exampleNote: "Example group. Names and amounts are for illustration. Portraits are AI-generated.",
   members: ["Amaka", "Bayo", "Chidi", "Dayo", "Efe", "Funmi", "Gozie", "Halima", "Ife", "Jide"],
   contribution: 10000,
   organiserQuestion: "Your organiser",
@@ -108,7 +108,7 @@ export const audiences = {
     { name: "Market Associations", text: "Bring transparency and organisation to community savings groups.", example: { title: "Fabric Traders", rows: [["Members", "20"], ["Each week", "₦5,000"], ["Weekly payout", "₦100,000"]] } },
     { name: "Cooperatives & Communities", text: "Keep everyone connected with one organised record of every contribution.", example: { title: "Community record", rows: [["Rounds finished", "8 of 12"], ["Payouts made", "8"], ["Turns to come", "4"]] } },
   ],
-  exampleNote: "Example figures",
+  exampleNote: "Example figures. Portraits are AI-generated.",
 };
 
 export const security = {
@@ -143,6 +143,7 @@ export const closing = {
 
 export const footer = {
   tagline: "Trust, Security, Simplicity.",
+  portraits: "People shown on this site are AI-generated and are not real members or customers.",
   links: [
     { label: "Home", href: "/" },
     { label: "About", href: "/about/" },

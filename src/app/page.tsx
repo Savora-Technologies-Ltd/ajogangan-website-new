@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { DownloadButton, WaitlistButton } from "@/components/actions";
 import { Audiences } from "@/components/audiences";
 import { DownloadSection } from "@/components/download-section";
-import { Face, ground } from "@/components/face";
 import { HeroWall } from "@/components/hero-wall";
 import { Problem } from "@/components/problem";
 import { Products } from "@/components/products";
@@ -48,9 +47,8 @@ export default function Home() {
         <div className="wrap grid gap-14 py-24 md:py-32 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
           <div className="flex flex-col justify-between gap-12">
             <h2 className="headline max-w-[9em]">{security.headline}</h2>
-            <div className="flex max-w-lg gap-3" data-reveal aria-hidden>
-              {(["sade", "dayo", "halima", "tobi"] as const).map((person) => <span key={person} className={`people greet flex-1 overflow-hidden rounded-2xl pt-3 ${ground[person]}`}><Face person={person} className="block w-full" /></span>)}
-            </div>
+            {/* No portraits here: beside "Verified members" they could pass for real, checked customers. */}
+            <div className="weave h-20 max-w-lg rounded-2xl md:h-28" data-reveal aria-hidden />
           </div>
           <dl className="space-y-10 lg:pt-2">
             {security.items.map((item) => (
