@@ -36,7 +36,7 @@ export const hero = {
   waitlist: "Join the Waitlist",
   sceneDescription:
     "Ten members of an example Ajo, shown with AI-generated portraits. Each pays ₦10,000 into one pot of ₦100,000, and Amaka receives this round.",
-  pot: { label: "In the pot", turn: "Amaka receives this round", note: "Example group. AI-generated portraits, not real members." },
+  pot: { label: "In the pot", turn: "Amaka receives this round", note: "Example group. AI-generated portraits." },
 };
 
 export const problem = {

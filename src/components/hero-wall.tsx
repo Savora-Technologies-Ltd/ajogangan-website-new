@@ -15,11 +15,11 @@ export function HeroWall({ className = "" }: { className?: string }) {
     );
   });
   const pot = (
-    <div key="pot" className="col-span-2 flex flex-col justify-between bg-white p-3.5 text-ink md:p-6">
-      <p className="text-sm font-medium md:text-lg">{hero.pot.label}</p>
+    <div key="pot" className="col-span-2 flex flex-col justify-between bg-white p-3.5 text-ink md:p-6 lg:short:p-3">
+      <p className="text-sm font-medium md:text-lg lg:short:text-sm">{hero.pot.label}</p>
       <div>
-        <p className="pot-amount money font-sans text-[clamp(1.75rem,7.4vw,4rem)] font-bold leading-none tracking-[-0.04em] text-forest lg:text-[clamp(2.75rem,4.3vw,4.25rem)]" />
-        <p className="mt-1.5 text-xs font-medium md:mt-3 md:text-base">{hero.pot.turn}</p>
+        <p className="pot-amount money font-sans text-[clamp(1.75rem,7.4vw,4rem)] font-bold leading-none tracking-[-0.04em] text-forest lg:text-[clamp(2.75rem,4.3vw,4.25rem)] lg:short:text-4xl" />
+        <p className="mt-1.5 text-xs font-medium md:mt-3 md:text-base lg:short:mt-1 lg:short:text-sm">{hero.pot.turn}</p>
       </div>
       <p className="text-[0.6875rem] leading-snug text-moss md:text-xs">{hero.pot.note}</p>
     </div>

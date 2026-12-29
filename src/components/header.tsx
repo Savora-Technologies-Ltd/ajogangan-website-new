@@ -28,7 +28,7 @@ export function Header() {
           <img src="/brand/ajogangan-logo.svg" alt="" width={200} height={72} className="h-auto w-29 max-[359px]:w-22 md:w-37" />
         </Link>
         <nav aria-label="Main" className="hidden md:block">
-          <ul className="flex gap-1 lg:gap-6 xl:gap-10">
+          <ul className="flex gap-1">
             {nav.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className="block rounded-full px-4 py-2.5 text-[0.9375rem] font-medium hover:bg-cloud">{item.label}</Link>
