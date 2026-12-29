@@ -123,7 +123,7 @@ export function SavingsRound() {
                       <li key={member} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `${x}%`, top: `${y}%` }}>
                         <span className={`relative block size-14 lg:size-22 ${sent && isReceiver ? "received" : ""}`}>
                           <span className={`block size-full overflow-hidden rounded-full ring-offset-white transition-[background-color,opacity] duration-300 ${isReceiver ? "bg-lime ring-4 ring-forest ring-offset-2" : done ? ground[asPerson(member)] : "bg-fog"} ${done || isReceiver ? "" : "opacity-50"}`}>
-                            <Face person={asPerson(member)} className={`size-full ${done ? "paid-hop" : ""}`} />
+                            <Face person={asPerson(member)} sizes="(min-width: 1024px) 88px, 56px" className={`size-full ${done ? "paid-hop" : ""}`} />
                           </span>
                           <span className={`absolute -right-0.5 -top-0.5 grid size-5 place-items-center rounded-full bg-forest text-white transition-[scale,opacity] duration-250 ease-out lg:size-7 ${done ? "scale-100" : "scale-60 opacity-0"}`} aria-hidden>
                             <svg viewBox="0 0 16 16" className="size-3 lg:size-4" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m3 8.5 3.2 3L13 4.5" /></svg>

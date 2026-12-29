@@ -53,7 +53,7 @@ export function Problem() {
           <ul className="mt-4 divide-y divide-ink/10">
             {record.rows.map((row) => (
               <li key={row.name} className="grid h-17 grid-cols-[3rem_1fr_auto_5.25rem] items-center gap-3 md:gap-4">
-                <span className={`size-12 overflow-hidden rounded-xl ${ground[asPerson(row.name)]}`}><Face small person={asPerson(row.name)} className="size-full" /></span>
+                <span className={`size-12 overflow-hidden rounded-xl ${ground[asPerson(row.name)]}`}><Face sizes="48px" person={asPerson(row.name)} className="size-full" /></span>
                 <span className="font-semibold">{row.name}</span>
                 <span className="money">{row.amount}</span>
                 <span className={`text-right text-sm font-semibold ${row.state === "Paid" ? "text-forest" : "text-ink"}`}>{row.state}</span>

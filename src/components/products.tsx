@@ -45,7 +45,7 @@ export function Products() {
           <div className="seats" aria-hidden>
             <div className="flex -space-x-3">
               {(["sade", "bayo", "amaka", "chidi", "halima", "dayo", "ife"] as const).map((person) => (
-                <span key={person} className={`seat greet aspect-square w-full max-w-24 overflow-hidden rounded-full border-4 border-forest ${ground[person]}`}><Face person={person} className="size-full" /></span>
+                <span key={person} className={`seat greet aspect-square w-full max-w-24 overflow-hidden rounded-full border-4 border-forest ${ground[person]}`}><Face person={person} sizes="(min-width: 1024px) 81px, 60px" className="size-full" /></span>
               ))}
               <span className="seat grid aspect-square w-full max-w-24 place-items-center rounded-full border-3 border-dashed border-lime bg-forest text-3xl font-semibold text-lime">+</span>
             </div>

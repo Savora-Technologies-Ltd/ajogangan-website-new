@@ -7,7 +7,7 @@ export function HeroWall({ className = "" }: { className?: string }) {
     const person = asPerson(name);
     return (
       <div key={name} className={`greet relative overflow-hidden max-lg:aspect-square ${ground[person]}`} style={{ "--turn": i } as React.CSSProperties}>
-        <Face person={person} lazy={false} className="pay-face absolute inset-0 size-full object-cover object-top" />
+        <Face person={person} lazy={false} sizes="(min-width: 1024px) 15.4vw, 25vw" className="pay-face absolute inset-0 size-full object-cover object-top" />
         <span className="pay-tick absolute right-[7%] top-[7%] grid size-6 place-items-center rounded-full bg-white text-forest shadow-sm md:size-9">
           <svg viewBox="0 0 16 16" className="size-3.5 md:size-5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m3 8.5 3.2 3L13 4.5" /></svg>
         </span>
