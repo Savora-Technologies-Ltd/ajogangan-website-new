@@ -31,14 +31,14 @@ export function Header() {
           <ul className="flex gap-1">
             {nav.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="block rounded-full px-4 py-2.5 text-[0.9375rem] font-medium hover:bg-mist-soft">{item.label}</Link>
+                <Link href={item.href} className="block rounded-full px-4 py-2.5 text-[0.9375rem] font-medium hover:bg-cloud">{item.label}</Link>
               </li>
             ))}
           </ul>
         </nav>
         <div className="flex items-center gap-1">
           <DownloadButton className="press flex h-12 items-center whitespace-nowrap rounded-full bg-forest px-4 text-[0.9375rem] max-[359px]:px-3 sm:px-5 font-semibold text-white hover:bg-forest-deep">{hero.download}</DownloadButton>
-          <button ref={toggle} type="button" className="grid size-12 place-items-center rounded-full hover:bg-mist-soft md:hidden" aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(!open)}>
+          <button ref={toggle} type="button" className="grid size-12 place-items-center rounded-full hover:bg-cloud md:hidden" aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(!open)}>
             <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
             <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
               <path d="M4 12h16" className={`origin-center transition-transform duration-200 ease-out ${open ? "rotate-45" : "-translate-y-1"}`} />
@@ -51,7 +51,7 @@ export function Header() {
         <ul>
           {nav.map((item) => (
             <li key={item.href}>
-              <Link href={item.href} onClick={() => setOpen(false)} className="block rounded-2xl px-4 py-3.5 text-lg font-medium hover:bg-mist-soft">{item.label}</Link>
+              <Link href={item.href} onClick={() => setOpen(false)} className="block rounded-2xl px-4 py-3.5 text-lg font-medium hover:bg-cloud">{item.label}</Link>
             </li>
           ))}
         </ul>

@@ -3,9 +3,9 @@ import { Crowd, type Person } from "./face";
 
 // Drawn covers, in place of the stock photos on the old site.
 const looks: { box: string; people: Person[] }[] = [
-  { box: "bg-lime", people: ["amaka", "dayo", "halima"] },
-  { box: "bg-mist", people: ["efe", "ife"] },
-  { box: "bg-forest-mid", people: ["jide", "sade", "gozie"] },
+  { box: "bg-stone", people: ["amaka", "dayo", "halima"] },
+  { box: "bg-fog", people: ["efe", "ife"] },
+  { box: "bg-lime", people: ["jide", "sade", "gozie"] },
 ];
 
 export function ArticleCover({ slug, className = "" }: { slug: string; className?: string }) {

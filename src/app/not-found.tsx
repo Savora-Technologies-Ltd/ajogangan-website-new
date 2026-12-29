@@ -9,7 +9,7 @@ export default function NotFound() {
       <h1 className="headline">{notFound.headline}</h1>
       <p className="mt-4 text-lg text-moss">{notFound.text}</p>
       <ul className="mt-8 flex flex-wrap gap-3">
-        {[{ label: "Home", href: "/" }, ...nav].map((item) => <li key={item.href}><Link href={item.href} className="flex h-12 items-center rounded-full border border-forest px-5 font-semibold text-forest hover:bg-mist-soft">{item.label}</Link></li>)}
+        {[{ label: "Home", href: "/" }, ...nav].map((item) => <li key={item.href}><Link href={item.href} className="flex h-12 items-center rounded-full border border-forest px-5 font-semibold text-forest hover:bg-cloud">{item.label}</Link></li>)}
       </ul>
     </section>
   );

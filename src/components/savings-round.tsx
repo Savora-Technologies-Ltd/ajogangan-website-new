@@ -99,21 +99,21 @@ export function SavingsRound() {
         ? { title: `The payout is waiting for ${late}`, text: `9 of 10 have paid. The pot is held until ${late}’s contribution comes in.` }
         : { title: `${paid} of ${N} have paid`, text: `It is ${name}’s turn to receive, and ${name} still contributes like everyone else.` };
 
-  const action = "press flex h-12 items-center rounded-full bg-lime px-6 font-semibold text-ink hover:bg-white aria-disabled:bg-white/15 aria-disabled:text-white/90";
+  const action = "press flex h-12 items-center rounded-full bg-forest px-6 font-semibold text-white hover:bg-forest-deep aria-disabled:bg-fog aria-disabled:text-moss";
 
   return (
-    <section id="how-it-works" ref={root} className="on-forest bg-forest text-white">
+    <section id="how-it-works" ref={root} className="bg-white">
       <div className="round-track">
         <div className="round-stage flex items-center pb-4 pt-22 md:pb-10 md:pt-24">
           <div className="wrap grid items-center gap-x-16 gap-y-4 md:grid-cols-2">
             <div className="md:self-end">
               <h2 className="headline">{round.headline}</h2>
-              <p className="mt-3 max-w-md text-[0.9375rem] text-mist md:mt-5 md:text-lg">{round.text}</p>
+              <p className="mt-3 max-w-md text-[0.9375rem] text-moss md:mt-5 md:text-lg">{round.text}</p>
             </div>
 
             <div className="round-ring relative mx-auto w-[min(100%,40svh,34rem)] min-w-72 md:row-span-2 md:w-[min(100%,72svh)]">
               <div className="relative aspect-square">
-                <div className="absolute inset-[10%] rounded-full border-2 border-dashed border-mist/40" aria-hidden />
+                <div className="absolute inset-[10%] rounded-full border-2 border-dashed border-ink/20" aria-hidden />
                 <ol aria-label={`Round ${receiver + 1}: members and payments`}>
                   {round.members.map((member, i) => {
                     const { x, y } = spot(i);
@@ -122,15 +122,15 @@ export function SavingsRound() {
                     return (
                       <li key={member} className="absolute -translate-x-1/2 -translate-y-1/2" style={{ left: `${x}%`, top: `${y}%` }}>
                         <span className={`relative block size-14 lg:size-22 ${sent && isReceiver ? "received" : ""}`}>
-                          <span className={`block size-full overflow-hidden rounded-full ring-offset-forest transition-[background-color,opacity] duration-300 ${isReceiver ? "bg-lime ring-4 ring-lime ring-offset-2" : done ? ground[asPerson(member)] : "bg-white/15"} ${done || isReceiver ? "" : "opacity-50"}`}>
+                          <span className={`block size-full overflow-hidden rounded-full ring-offset-white transition-[background-color,opacity] duration-300 ${isReceiver ? "bg-lime ring-4 ring-forest ring-offset-2" : done ? ground[asPerson(member)] : "bg-fog"} ${done || isReceiver ? "" : "opacity-50"}`}>
                             <Face person={asPerson(member)} className={`size-full ${done ? "paid-hop" : ""}`} />
                           </span>
-                          <span className={`absolute -right-0.5 -top-0.5 grid size-5 place-items-center rounded-full bg-white text-forest transition-[scale,opacity] duration-250 ease-out lg:size-7 ${done ? "scale-100" : "scale-60 opacity-0"}`} aria-hidden>
+                          <span className={`absolute -right-0.5 -top-0.5 grid size-5 place-items-center rounded-full bg-forest text-white transition-[scale,opacity] duration-250 ease-out lg:size-7 ${done ? "scale-100" : "scale-60 opacity-0"}`} aria-hidden>
                             <svg viewBox="0 0 16 16" className="size-3 lg:size-4" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m3 8.5 3.2 3L13 4.5" /></svg>
                           </span>
-                          <span className={`absolute left-1/2 top-[84%] -translate-x-1/2 rounded-lg px-1.5 py-0.5 text-center text-[0.6875rem] font-semibold leading-tight lg:px-2.5 lg:py-1 lg:text-sm lg:leading-tight ${isReceiver ? "bg-lime text-ink" : "bg-white text-ink"}`}>
+                          <span className={`absolute left-1/2 top-[84%] -translate-x-1/2 rounded-lg px-1.5 py-0.5 text-center text-[0.6875rem] font-semibold leading-tight lg:px-2.5 lg:py-1 lg:text-sm lg:leading-tight ${isReceiver ? "bg-forest text-white" : "border border-ink/10 bg-white text-ink"}`}>
                             {member}
-                            {role === "slot" && i === 1 && <span className="block font-medium text-forest lg:text-xs">Organiser</span>}
+                            {role === "slot" && i === 1 && <span className="block font-medium lg:text-xs">Organiser</span>}
                           </span>
                         </span>
                         <span className="sr-only">{isReceiver ? ", receiving this round" : ""}{done ? ", paid" : ", not paid yet"}</span>
@@ -139,9 +139,9 @@ export function SavingsRound() {
                   })}
                 </ol>
                 <div className="absolute inset-[27%] grid place-content-center text-center">
-                  <p className="text-xs text-mist md:text-sm">{sent ? "Paid out" : "In the pot"}</p>
+                  <p className="text-xs text-moss md:text-sm">{sent ? "Paid out" : "In the pot"}</p>
                   <p className="money text-2xl font-bold tracking-tight md:text-5xl">{naira(sent ? POT : paid * round.contribution)}</p>
-                  {role === "manage" && <p className="mx-auto mt-1.5 rounded-full bg-white px-2 py-1 text-[0.6875rem] font-semibold leading-none text-forest lg:text-xs">Organiser manages</p>}
+                  {role === "manage" && <p className="mx-auto mt-1.5 rounded-full bg-lime px-2 py-1 text-[0.6875rem] font-semibold leading-none text-ink lg:text-xs">Organiser manages</p>}
                 </div>
                 <div ref={chip} className="invisible absolute inset-0 m-auto grid h-10 w-28 place-items-center rounded-full bg-lime text-sm font-bold text-ink" aria-hidden>{naira(POT)}</div>
               </div>
@@ -150,7 +150,7 @@ export function SavingsRound() {
             <div className="md:self-start">
               <div aria-live={engaged ? "polite" : "off"} className="min-h-[5.75rem] md:min-h-28">
                 <p className="font-display text-xl font-bold tracking-tight md:text-4xl">{status.title}</p>
-                <p className="mt-1 max-w-md text-[0.9375rem] text-mist md:mt-2 md:text-lg">{status.text}</p>
+                <p className="mt-1 max-w-md text-[0.9375rem] text-moss md:mt-2 md:text-lg">{status.text}</p>
               </div>
               <div className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-4 md:mt-4">
                 {sent ? (
@@ -162,16 +162,16 @@ export function SavingsRound() {
                 )}
                 <fieldset className="flex items-center gap-1 text-sm">
                   <legend className="sr-only">{round.organiserQuestion}</legend>
-                  <span className="mr-1 hidden text-mist lg:inline" aria-hidden>{round.organiserQuestion}</span>
+                  <span className="mr-1 hidden text-moss lg:inline" aria-hidden>{round.organiserQuestion}</span>
                   {(Object.keys(round.organiserOptions) as Role[]).map((key) => (
-                    <label key={key} className="cursor-pointer rounded-full border border-transparent px-3 py-2.5 transition-colors duration-200 has-checked:border-mist has-focus-visible:outline-3 has-focus-visible:outline-lime">
+                    <label key={key} className="cursor-pointer rounded-full border border-transparent px-3 py-2.5 transition-colors duration-200 has-checked:border-forest has-focus-visible:outline-3 has-focus-visible:outline-forest">
                       <input type="radio" name="organiser" value={key} checked={role === key} onChange={() => setRole(key)} className="sr-only" />
                       {round.organiserOptions[key]}
                     </label>
                   ))}
                 </fieldset>
               </div>
-              <p className="mt-3 text-xs text-mist">{round.exampleNote}</p>
+              <p className="mt-3 text-xs text-moss">{round.exampleNote}</p>
             </div>
           </div>
         </div>
@@ -180,7 +180,7 @@ export function SavingsRound() {
         {round.rules.map((rule) => (
           <div key={rule.title}>
             <dt className="font-display text-2xl font-bold tracking-tight">{rule.title}</dt>
-            <dd className="mt-2 text-mist">{rule.text}</dd>
+            <dd className="mt-2 text-moss">{rule.text}</dd>
           </div>
         ))}
       </dl>

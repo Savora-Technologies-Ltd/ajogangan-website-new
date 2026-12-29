@@ -1,10 +1,10 @@
 /* eslint-disable @next/next/no-img-element -- small SVG files that need no resizing */
 export type Person = "amaka" | "bayo" | "chidi" | "dayo" | "efe" | "funmi" | "gozie" | "halima" | "ife" | "jide" | "sade" | "tobi";
 
-/** Ground colours chosen so that hair, headwear and clothes all stand out. */
+/** Mostly greys, with a few brand colours among them. Each lets the hair, headwear and clothes stand out. */
 export const ground: Record<Person, string> = {
-  amaka: "bg-lime", bayo: "bg-mist", chidi: "bg-ink", dayo: "bg-lime", efe: "bg-forest-mid", funmi: "bg-ink",
-  gozie: "bg-ink", halima: "bg-mist-soft", ife: "bg-mist", jide: "bg-forest-mid", sade: "bg-forest-mid", tobi: "bg-lime",
+  amaka: "bg-lime", bayo: "bg-fog", chidi: "bg-stone", dayo: "bg-stone", efe: "bg-fog", funmi: "bg-ink",
+  gozie: "bg-forest", halima: "bg-fog", ife: "bg-stone", jide: "bg-lime", sade: "bg-stone", tobi: "bg-fog",
 };
 /** Drawn with their eyes closed, so instead of blinking they look up for a moment. */
 export const dreamers: Person[] = ["amaka", "dayo", "jide"];
@@ -24,7 +24,7 @@ export function Gathering() {
           <img key={person} src={`/art/faces/${person}-tall.svg`} alt="" width={200} height={300} loading="lazy" className="-mx-[1%] w-0 min-w-0 flex-1" />
         ))}
       </div>
-      <Crowd people={["amaka", "jide", "sade", "tobi"]} className="people-front relative -mt-[26.5%]" />
+      <Crowd people={["amaka", "jide", "sade", "tobi"]} className="people-front relative -mt-[29.5%]" />
     </div>
   );
 }

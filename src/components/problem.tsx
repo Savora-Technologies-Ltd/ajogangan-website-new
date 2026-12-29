@@ -25,11 +25,11 @@ export function Problem() {
   );
   const { notebook, record } = problem;
   return (
-    <section ref={root} className="overflow-x-clip bg-lime">
+    <section ref={root} className="overflow-x-clip bg-cloud">
       <div className="wrap py-24 md:py-32">
       <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr] lg:items-end lg:gap-16">
         <h2 className="headline">{problem.headline.map((line) => <span key={line} className="block">{line}</span>)}</h2>
-        <p className="max-w-[60ch] text-lg">{problem.text}</p>
+        <p className="max-w-[60ch] text-lg text-moss">{problem.text}</p>
       </div>
 
       <div className="pages mt-14 grid gap-6 md:grid-cols-2 md:gap-0">
@@ -45,18 +45,18 @@ export function Problem() {
           </ul>
           <p className="mt-3 rotate-2 pl-16 font-display text-xl font-semibold text-[#8a2f2f] md:text-2xl">{notebook.footnote}</p>
         </figure>
-        <figure data-reveal className="record rounded-2xl bg-ink p-6 text-white md:p-9">
+        <figure data-reveal className="record rounded-2xl bg-white p-6 shadow-[0_18px_50px_-24px_rgb(16_35_29/0.35)] md:p-9">
           <figcaption className="flex items-center justify-between gap-4">
             <span className="font-display text-2xl font-bold tracking-tight md:text-3xl">{record.title}</span>
-            <span className="shrink-0 whitespace-nowrap rounded-full bg-white/15 px-3.5 py-1.5 text-sm font-semibold">{record.status}</span>
+            <span className="shrink-0 whitespace-nowrap rounded-full bg-fog px-3.5 py-1.5 text-sm font-semibold">{record.status}</span>
           </figcaption>
-          <ul className="mt-4 divide-y divide-white/15">
+          <ul className="mt-4 divide-y divide-ink/10">
             {record.rows.map((row) => (
               <li key={row.name} className="grid h-17 grid-cols-[3rem_1fr_auto_5.25rem] items-center gap-3 md:gap-4">
                 <span className={`size-12 overflow-hidden rounded-xl ${ground[asPerson(row.name)]}`}><Face person={asPerson(row.name)} className="size-full" /></span>
                 <span className="font-semibold">{row.name}</span>
                 <span className="money">{row.amount}</span>
-                <span className={`text-right text-sm font-semibold ${row.state === "Paid" ? "text-lime" : "text-white"}`}>{row.state}</span>
+                <span className={`text-right text-sm font-semibold ${row.state === "Paid" ? "text-forest" : "text-ink"}`}>{row.state}</span>
               </li>
             ))}
           </ul>
@@ -68,8 +68,8 @@ export function Problem() {
       <dl className="mt-12 border-t-2 border-ink">
         {problem.pairs.map((pair) => (
           <div key={pair.before} className="grid gap-1 border-b-2 border-ink/15 py-5 md:grid-cols-2 md:gap-10 md:py-6">
-            <dt className="font-display text-xl font-medium text-forest-deep md:text-2xl">{pair.before}</dt>
-            <dd className="font-display text-xl font-bold text-ink md:text-2xl">{pair.after}</dd>
+            <dt className="font-display text-xl font-medium text-moss md:text-2xl">{pair.before}</dt>
+            <dd className="font-display text-xl font-bold text-forest md:text-2xl">{pair.after}</dd>
           </div>
         ))}
       </dl>

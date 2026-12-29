@@ -10,7 +10,7 @@ export default function Contact() {
       <div>
         <h1 className="headline">{contact.headline}</h1>
         <p className="mt-4 text-lg text-moss">{contact.text}</p>
-        <div className="mt-10 rounded-[2rem] bg-mist-soft p-7 md:p-9">
+        <div className="mt-10 rounded-[2rem] bg-cloud p-7 md:p-9">
           <h2 className="text-2xl font-medium">{contact.direct}</h2>
           <dl className="mt-5 space-y-5">
             <div><dt className="text-moss">Call us</dt><dd><a href={`tel:${site.phone.replace(/\s/g, "")}`} className="inline-block py-1 text-xl font-semibold text-forest underline-offset-4 hover:underline">{site.phone}</a></dd></div>

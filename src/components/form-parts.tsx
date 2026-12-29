@@ -32,5 +32,5 @@ export function FormEnd({ status, consent, failure, label, sending }: { status: 
 export function FormSaved({ children }: { children: React.ReactNode }) {
   const message = useRef<HTMLParagraphElement>(null);
   useEffect(() => message.current?.focus(), []);
-  return <p ref={message} tabIndex={-1} className="mt-6 rounded-2xl bg-mist-soft p-5 text-lg font-medium text-forest">{children}</p>;
+  return <p ref={message} tabIndex={-1} className="mt-6 rounded-2xl bg-cloud p-5 text-lg font-medium text-forest">{children}</p>;
 }

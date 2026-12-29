@@ -55,7 +55,7 @@ function DialogTitle({ id, children }: { id: string; children: React.ReactNode }
     <div className="flex items-start justify-between gap-4">
       <h2 id={id} className="text-3xl font-medium tracking-tight">{children}</h2>
       <form method="dialog">
-        <button className="-mr-2 -mt-1 grid size-11 place-items-center rounded-full hover:bg-mist-soft" aria-label="Close">
+        <button className="-mr-2 -mt-1 grid size-11 place-items-center rounded-full hover:bg-cloud" aria-label="Close">
           <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden><path d="M6 6l12 12M18 6 6 18" /></svg>
         </button>
       </form>

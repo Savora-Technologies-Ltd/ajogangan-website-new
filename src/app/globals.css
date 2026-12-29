@@ -6,9 +6,12 @@
   --color-forest-mid: #0a7d63;
   --color-lime: #9fe870;
   --color-mist: #c2dcd0;
-  --color-mist-soft: #eaf3ee;
+  /* Page grounds are white and cloud. Fog and stone sit behind people and controls. */
+  --color-cloud: #f4f5f5;
+  --color-fog: #e7eae9;
+  --color-stone: #d3d8d6;
   --color-ink: #10231d;
-  --color-moss: #4a5f57;
+  --color-moss: #525c58;
   --font-display: var(--font-quicksand);
   --font-sans: var(--font-jakarta);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);

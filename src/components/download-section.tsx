@@ -5,7 +5,7 @@ import { QrCode } from "./qr-code";
 
 export function DownloadSection() {
   return (
-    <section id="download" className="overflow-hidden bg-lime">
+    <section id="download" className="overflow-hidden bg-cloud">
       <div className="wrap grid lg:grid-cols-[1fr_1.25fr] lg:gap-10">
         <div className="pt-20 md:pt-28 lg:pb-28">
           <h2 className="text-[clamp(2.75rem,1.4rem+5.6vw,6rem)] font-bold leading-[0.95] tracking-[-0.04em]">{closing.headline.map((line) => <span key={line} className="block">{line}</span>)}</h2>
@@ -22,7 +22,7 @@ export function DownloadSection() {
           <Gathering />
         </div>
       </div>
-      <div className="weave h-16 md:h-24" data-reveal aria-hidden />
+      <div className="weave h-10 md:h-14" data-reveal aria-hidden />
     </section>
   );
 }
