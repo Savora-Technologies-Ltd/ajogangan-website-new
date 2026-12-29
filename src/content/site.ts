@@ -19,6 +19,8 @@ export const site = {
     google: "https://play.google.com/store/apps/details?id=com.sovora.ajo_app",
     apple: "https://apps.apple.com/us/app/ajooplus/id6788364897",
   },
+  /** Where the download QR code leads. Managed on appy.to, not by this site. */
+  qrLink: "https://appy.to/ekac5",
 };
 
 export const nav = [

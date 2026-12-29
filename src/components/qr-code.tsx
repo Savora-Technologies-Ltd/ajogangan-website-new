@@ -3,7 +3,7 @@ import { site } from "@/content/site";
 
 /** Drawn at build time, so no QR library reaches the browser. */
 export function QrCode({ className = "" }: { className?: string }) {
-  const { modules } = QRCode.create(`${site.url}/download/`, { errorCorrectionLevel: "M" });
+  const { modules } = QRCode.create(site.qrLink, { errorCorrectionLevel: "M" });
   let path = "";
   for (let y = 0; y < modules.size; y++)
     for (let x = 0; x < modules.size; x++) if (modules.get(y, x)) path += `M${x} ${y}h1v1h-1z`;
