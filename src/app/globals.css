@@ -96,6 +96,12 @@ html:not(.js) .phone-arrow { display: none; }
   .js .round-stage { position: sticky; top: 0; min-height: 100svh; }
 }
 
+/* Countdown. The numbers fill the width (0.62em a digit, 0.3em between pairs) unless the window is short. */
+.countdown { --digits: calc(var(--units) * 1.24 + (var(--units) - 1) * 0.3); display: flex; gap: 0.3em; font-size: min(30svh, (100vw - 2 * clamp(1.25rem, 4vw, 3.5rem)) / var(--digits), 78rem / var(--digits)); }
+.countdown-digit { display: inline-grid; width: 0.62em; justify-items: center; overflow: clip; overflow-clip-margin: 0.02em; }
+/* One more strip of cloth every second, a full width every minute. */
+.loom { clip-path: inset(0 calc(100% - var(--woven) * 100%) 0 0); }
+
 /* Hero: each member pays in once and the pot counts up. Without motion the finished round is shown. */
 @property --tenths { syntax: "<integer>"; inherits: false; initial-value: 10; }
 .pot-amount::after { counter-reset: tenths var(--tenths); content: "₦" counter(tenths) "0,000"; }
@@ -111,6 +117,9 @@ html:not(.js) .phone-arrow { display: none; }
   .pay-tick { animation: tick 0.4s var(--ease-out) backwards; animation-delay: calc(0.7s + var(--turn) * 0.3s); }
   .pot-amount::after { animation: fill 2.7s steps(9, end) 0.8s backwards; }
   /* Starts partly visible: fading from nothing makes phones report the page as loading far later. */
+  .countdown-digit > span { animation: digit 0.45s var(--ease-out); }
+  .loom { transition: clip-path 0.8s var(--ease-out); }
+  @keyframes digit { from { opacity: 0; translate: 0 45%; } }
   @keyframes settle { from { opacity: 0.35; translate: 0 var(--rise, 0.75rem); } }
   @keyframes hop { 40% { transform: scale(1.05); } }
   @keyframes tick { from { opacity: 0; scale: 0.6; rotate: -30deg; } }

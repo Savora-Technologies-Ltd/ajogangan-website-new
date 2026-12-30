@@ -27,3 +27,7 @@ Next.js (App Router), TypeScript, Tailwind, GSAP and Three.js. Needs Node 20 or 
 4. When everything is approved, add `ajogangan.com` and `www.ajogangan.com` under **Settings > Domains** and make the one without www the main address. Vercel shows the DNS records to set.
 
 Before changing DNS, back up the WordPress site and write down every current DNS record. Change only the website records (A, AAAA and CNAME for the domain and www). Leave MX and TXT records alone, or company email may stop. Keep the old hosting until the new site has run well for a few weeks: putting the old records back is how to undo the switch.
+
+## Countdown before the launch
+
+Until 12 midnight on 1 January 2027, Nigerian time, `src/proxy.ts` shows the countdown in place of every page. The site then opens by itself: nothing needs publishing. The time is in `src/lib/launch.ts`; the `LAUNCH_AT` environment variable (for example `2027-01-01T00:00:00+01:00`) overrides it and needs a redeploy. Vercel preview copies show the full site, except branches with "countdown" in their name. The forms, `/download/`, the legal pages and all files stay open. After the launch, `src/proxy.ts`, `src/lib/launch.ts`, `src/app/countdown/` and `src/components/countdown.tsx` can be deleted.

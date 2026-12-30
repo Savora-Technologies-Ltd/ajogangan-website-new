@@ -41,6 +41,14 @@ export const hero = {
   pot: { label: "In the pot", turn: "Amaka receives this round" },
 };
 
+/** The screen that covers the site until it opens. The time itself is in src/lib/launch.ts. */
+export const countdown = {
+  title: "Opening on New Year's Day",
+  headline: "A better Ajo starts with the new year.",
+  text: "Our new website opens at 12 midnight on New Year’s Day, Nigerian time.",
+  opening: "Opening now",
+};
+
 export const problem = {
   headline: ["Trust brings people together.", "Organisation keeps them together."],
   text: "Every successful Ajo starts with people who trust each other, but as the group grows, so do the challenges. People forget payment dates, contribution records get mixed up, and organisers spend endless time chasing members.",

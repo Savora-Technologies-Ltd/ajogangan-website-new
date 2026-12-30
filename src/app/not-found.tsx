@@ -1,16 +1,9 @@
-import Link from "next/link";
-import { nav, notFound } from "@/content/site";
+import { NotFoundMessage } from "@/components/not-found-message";
+import { SiteShell } from "@/components/site-shell";
 
 export const metadata = { title: "Page not found" };
 
+/** For addresses that match no page. (site)/not-found.tsx covers the rest, which already have the header and footer. */
 export default function NotFound() {
-  return (
-    <section className="wrap pb-24 pt-20 md:pb-40 md:pt-32">
-      <h1 className="headline">{notFound.headline}</h1>
-      <p className="mt-4 text-lg text-moss">{notFound.text}</p>
-      <ul className="mt-8 flex flex-wrap gap-3">
-        {[{ label: "Home", href: "/" }, ...nav].map((item) => <li key={item.href}><Link href={item.href} className="flex h-12 items-center rounded-full border border-forest px-5 font-semibold text-forest hover:bg-cloud">{item.label}</Link></li>)}
-      </ul>
-    </section>
-  );
+  return <SiteShell><NotFoundMessage /></SiteShell>;
 }
