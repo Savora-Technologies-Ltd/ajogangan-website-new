@@ -10,7 +10,7 @@ import { site } from "@/content/site";
 import "./globals.css";
 
 // Subset files that include the ₦ sign. See README before adding other characters.
-const quicksand = localFont({ src: "../fonts/Quicksand.woff2", variable: "--font-quicksand", weight: "300 700" });
+const urbanist = localFont({ src: "../fonts/Urbanist.woff2", variable: "--font-urbanist", weight: "100 900" });
 const jakarta = localFont({ src: "../fonts/PlusJakartaSans.woff2", variable: "--font-jakarta", weight: "200 800" });
 
 export const metadata: Metadata = {
@@ -25,7 +25,7 @@ export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-NG" className={`${quicksand.variable} ${jakarta.variable}`} suppressHydrationWarning>
+    <html lang="en-NG" className={`${urbanist.variable} ${jakarta.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>

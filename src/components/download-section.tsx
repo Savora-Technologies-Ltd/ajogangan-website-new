@@ -7,7 +7,7 @@ export function DownloadSection() {
   return (
     <section id="download" className="overflow-hidden bg-cloud">
       <div className="wrap flex flex-col items-center pt-20 text-center md:pt-24">
-        <h2 className="text-[clamp(2.25rem,0.6rem+7.2vw,6rem)] font-bold leading-none tracking-[-0.04em]">{closing.headline.map((line) => <span key={line} className="block whitespace-nowrap">{line}</span>)}</h2>
+        <h2 className="text-[clamp(2.25rem,0.6rem+7.2vw,6rem)] font-bold leading-none tracking-[-0.022em]">{closing.headline.map((line) => <span key={line} className="block whitespace-nowrap">{line}</span>)}</h2>
         <p className="mt-6 max-w-xl text-balance text-lg">{closing.text}</p>
         <div className="mt-10 flex items-center gap-7">
           <QrCode className="hidden size-36 shrink-0 md:block" />
