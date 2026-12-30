@@ -21,46 +21,46 @@ export function AppScreens() {
         <p className="max-w-[24rem] text-moss md:text-lg">{appScreens.text}</p>
       </div>
       <div className="phones relative mt-5 flex lg:mt-6 flex-1 flex-col justify-center" data-reveal role="group" aria-label="App screens">
-        <ul
-          className="phone-ring"
-          onPointerDown={(event) => { swipe.current = { x: event.clientX, y: event.clientY }; }}
-          onPointerUp={(event) => {
-            const from = swipe.current;
-            swipe.current = null;
-            if (!from) return;
-            const dx = event.clientX - from.x;
-            if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(event.clientY - from.y)) return turn(dx < 0 ? 1 : -1);
-            const place = (event.target as Element).closest("li")?.dataset.place;
-            if (Math.abs(dx) < 10 && (place === "left" || place === "right")) turn(place === "right" ? 1 : -1);
-          }}
-          onDragStart={(event) => event.preventDefault()}
-          onPointerCancel={() => { swipe.current = null; }}
-        >
-          {items.map((item, i) => (
-            <li key={item.title} data-place={PLACES[(i - active + N) % N]}>
-              <div className="phone-seat">
-                <div className="phone-enter"><PhoneFrame><AppScreen screen={item.screen} className="screen-hover" sizes="(min-width: 1024px) 290px, 60vw" /></PhoneFrame></div>
-              </div>
-              <div className="phone-caption">
-                <h3 className="text-2xl font-bold leading-tight tracking-tight">{item.title}</h3>
-                <p className="mt-1.5 text-moss">{item.text}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-        <div className="js-only mt-4 flex items-center justify-center gap-5 lg:pointer-events-none lg:absolute lg:inset-x-0 lg:bottom-4 lg:mx-auto lg:mt-0 lg:w-[34rem] lg:justify-between lg:*:pointer-events-auto">
-          <Arrow label="Previous screen" onClick={() => turn(-1)} d="M15 5l-7 7 7 7" />
-          <p className="money min-w-12 text-center font-bold text-moss lg:sr-only" aria-live="polite"><span className="sr-only">{items[active].title}, </span>{active + 1} / {N}</p>
-          <Arrow label="Next screen" onClick={() => turn(1)} d="M9 5l7 7-7 7" />
+        <div className="phone-stage">
+          <ul
+            className="phone-ring"
+            onPointerDown={(event) => { swipe.current = { x: event.clientX, y: event.clientY }; }}
+            onPointerUp={(event) => {
+              const from = swipe.current;
+              swipe.current = null;
+              if (!from) return;
+              const dx = event.clientX - from.x;
+              if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(event.clientY - from.y)) return turn(dx < 0 ? 1 : -1);
+              const place = (event.target as Element).closest("li")?.dataset.place;
+              if (Math.abs(dx) < 10 && (place === "left" || place === "right")) turn(place === "right" ? 1 : -1);
+            }}
+            onDragStart={(event) => event.preventDefault()}
+            onPointerCancel={() => { swipe.current = null; }}
+          >
+            {items.map((item, i) => (
+              <li key={item.title} data-place={PLACES[(i - active + N) % N]}>
+                <div className="phone-seat">
+                  <div className="phone-enter"><PhoneFrame><AppScreen screen={item.screen} className="screen-hover" sizes="(min-width: 1024px) 290px, 60vw" /></PhoneFrame></div>
+                </div>
+                <div className="phone-caption">
+                  <h3 className="text-2xl font-bold leading-tight tracking-tight">{item.title}</h3>
+                  <p className="mt-1.5 text-moss">{item.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <Arrow label="Previous screen" className="phone-previous" onClick={() => turn(-1)} d="M15 5l-7 7 7 7" />
+          <Arrow label="Next screen" className="phone-next" onClick={() => turn(1)} d="M9 5l7 7-7 7" />
+          <p className="sr-only" aria-live="polite">{items[active].title}, {active + 1} / {N}</p>
         </div>
       </div>
     </section>
   );
 }
 
-function Arrow({ label, d, onClick }: { label: string; d: string; onClick: () => void }) {
+function Arrow({ label, className, d, onClick }: { label: string; className: string; d: string; onClick: () => void }) {
   return (
-    <button type="button" aria-label={label} onClick={onClick} className="press grid size-12 place-items-center rounded-full border-2 border-forest text-forest hover:bg-forest hover:text-white">
+    <button type="button" aria-label={label} onClick={onClick} className={`phone-arrow press grid size-12 place-items-center rounded-full border-2 border-forest bg-white text-forest hover:bg-forest hover:text-white ${className}`}>
       <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={d} /></svg>
     </button>
   );

@@ -65,25 +65,29 @@
 .iphone-angle > .iphone-shadow { translate: 5cqw 9cqw; }
 
 /* App screens. Without JavaScript: a row to swipe. With it: a ring, where data-place says where each phone sits. */
-.phone-ring { --phone: clamp(12.25rem, (100svh - var(--rest, 28rem)) * 0.513, 22rem); display: flex; gap: 2.5rem; overflow-x: auto; padding: 0 1.25rem 1rem; }
+.phone-stage { --phone: clamp(12.25rem, (100svh - var(--rest, 24rem)) * 0.513, min(22rem, var(--widest, 58vw))); --beside: 0.89; position: relative; }
+.phone-ring { display: flex; gap: 2.5rem; overflow-x: auto; padding: 0 1.25rem 1rem; }
 .phone-ring > li { flex: none; width: var(--phone); }
 .phone-caption { margin-top: 1rem; }
-html:not(.js) .js-only { display: none; }
+html:not(.js) .phone-arrow { display: none; }
+.phone-arrow { position: absolute; z-index: 3; top: calc(var(--phone) * 0.975 - 1.5rem); } /* level with the middle of the phones */
+.phone-previous { left: 0.75rem; }
+.phone-next { right: 0.75rem; }
 .js .phone-ring { display: grid; justify-items: center; overflow: visible; padding: 0; touch-action: pan-y; user-select: none; }
 .js .phone-ring > li { grid-area: 1 / 1; z-index: 1; pointer-events: none; }
 .js .phone-ring > [data-place="centre"] { z-index: 2; }
 .js .phone-ring > [data-place="back"] { z-index: 0; }
 .js .phone-seat { pointer-events: auto; }
-.js [data-place="left"] > .phone-seat { translate: calc(var(--phone) * -0.98) 0; scale: 0.84; opacity: 0.4; cursor: pointer; }
-.js [data-place="right"] > .phone-seat { translate: calc(var(--phone) * 0.98) 0; scale: 0.84; opacity: 0.4; cursor: pointer; }
+.js [data-place="left"] > .phone-seat { translate: calc(var(--phone) * var(--beside) * -1) 0; scale: 0.84; opacity: 0.4; cursor: pointer; }
+.js [data-place="right"] > .phone-seat { translate: calc(var(--phone) * var(--beside)) 0; scale: 0.84; opacity: 0.4; cursor: pointer; }
 .js [data-place="back"] > .phone-seat { scale: 0.6; opacity: 0; pointer-events: none; }
 .js .phone-caption { width: min(24rem, 86vw); margin-inline: calc((var(--phone) - min(24rem, 86vw)) / 2); text-align: center; }
 .js [data-place]:not([data-place="centre"]) > .phone-caption { opacity: 0; }
-@media (min-width: 48rem) { .phone-ring { --rest: 32.5rem; } }
+@media (min-width: 48rem) { .phone-stage { --rest: 28.5rem; --widest: 36vw; } }
 @media (min-width: 64rem) {
-  .phone-ring { --rest: 20.5rem; }
-  .js [data-place="left"] > .phone-seat { translate: calc(var(--phone) * -1.2) 0; }
-  .js [data-place="right"] > .phone-seat { translate: calc(var(--phone) * 1.2) 0; }
+  .phone-stage { --rest: 20.5rem; --widest: 27vw; --beside: 1.005; }
+  .phone-previous { left: calc(50% - var(--phone) * 1.375 - 5rem); } /* just outside the side phones */
+  .phone-next { right: calc(50% - var(--phone) * 1.375 - 5rem); }
 }
 @media (hover: hover) { .js [data-place="left"] > .phone-seat:hover, .js [data-place="right"] > .phone-seat:hover { opacity: 0.7; } }
 
