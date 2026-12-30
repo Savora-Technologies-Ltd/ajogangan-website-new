@@ -1,6 +1,6 @@
-/* eslint-disable @next/next/no-img-element -- ready-made sizes, so no resizing service is needed */
 import { closing } from "@/content/site";
 import { StoreBadges } from "./actions";
+import { AppTrio } from "./app-trio";
 import { QrCode } from "./qr-code";
 
 export function DownloadSection() {
@@ -16,12 +16,7 @@ export function DownloadSection() {
             <StoreBadges className="justify-center md:justify-start" />
           </div>
         </div>
-        <div className="app-trio relative mt-10 aspect-[1600/845] w-[130vw] max-w-4xl shrink-0 overflow-clip sm:w-full md:mt-12" data-reveal role="img" aria-label={closing.phones}>
-          {/* back to front: the centre phone overlaps the right one, and the left overlaps both */}
-          {["right", "centre", "left"].map((phone) => (
-            <img key={phone} data-phone={phone} src={`/art/phone-${phone}-800.webp`} srcSet={`/art/phone-${phone}-800.webp 800w, /art/phone-${phone}-1600.webp 1600w`} sizes="(min-width: 900px) 896px, (min-width: 640px) 100vw, 130vw" alt="" width={1600} height={845} loading="lazy" className="absolute inset-0 size-full max-w-none" />
-          ))}
-        </div>
+        <AppTrio className="mt-10 w-[130vw] max-w-4xl sm:w-full md:mt-12" />
       </div>
       <div className="weave h-10 md:h-14" data-reveal aria-hidden />
     </section>

@@ -96,10 +96,14 @@ html:not(.js) .phone-arrow { display: none; }
   .js .round-stage { position: sticky; top: 0; min-height: 100svh; }
 }
 
-/* Countdown. The numbers fill the width (0.62em a digit, 0.3em between pairs) unless the window is short. */
-.countdown { --digits: calc(var(--units) * 1.24 + (var(--units) - 1) * 0.3); display: flex; gap: 0.3em; font-size: min(30svh, (100vw - 2 * clamp(1.25rem, 4vw, 3.5rem)) / var(--digits), 78rem / var(--digits)); }
+/* Countdown. The numbers fill the width (0.62em a digit, 0.46em a colon) unless the window is short. */
+.countdown { --digits: calc(var(--units) * 1.24 + (var(--units) - 1) * 0.46); display: flex; font-size: min(22svh, (100vw - 2 * clamp(1.25rem, 4vw, 3.5rem)) / var(--digits), 77rem / var(--digits)); }
 .countdown-digit { display: inline-grid; width: 0.62em; justify-items: center; overflow: clip; overflow-clip-margin: 0.02em; }
-/* One more strip of cloth every second, a full width every minute. */
+.countdown-colon { width: 0.46em; text-align: center; line-height: 0.74; } /* raised to the middle of the numbers */
+.countdown-phones { width: 100%; max-width: 40rem; margin-inline: auto; }
+@media (min-width: 64rem) and (min-aspect-ratio: 6/5) { .countdown-phones { width: min(64%, (100svh - var(--above, 33.5rem)) * 1.89); max-width: 60rem; margin-inline: 0; } }
+@media (max-height: 760px) { .countdown-phones { --above: 25rem; } }
+/* Woven from left to right over the whole wait, and finished as the site opens. */
 .loom { clip-path: inset(0 calc(100% - var(--woven) * 100%) 0 0); }
 
 /* Hero: each member pays in once and the pot counts up. Without motion the finished round is shown. */
