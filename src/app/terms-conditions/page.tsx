@@ -7,7 +7,7 @@ export const metadata = pageMetadata("/terms-conditions/", "Terms & Conditions",
 export default function Terms() {
   return (
     <section className="wrap pb-20 pt-16 md:pb-28 md:pt-24">
-      <h1 className="headline mb-12">{"Terms & Conditions"}</h1>
+      <h1 className="headline mb-12">{"Terms and Conditions"}</h1>
       <Prose text={termsAndConditions} />
     </section>
   );
