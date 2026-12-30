@@ -23,18 +23,19 @@ export default function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
 
-      <section className="relative -mt-19 pt-19 lg:min-h-[min(100svh,60rem)] lg:pr-[46%]">
-        <div className="ml-auto flex w-full max-w-[46rem] flex-col justify-center px-[clamp(1.25rem,4vw,3.5rem)] pb-12 pt-12 lg:min-h-[calc(min(100svh,60rem)-4.75rem)] lg:py-8 lg:pr-8">
-          <h1 className="text-[clamp(3rem,13.5vw,6rem)] font-bold leading-[0.93] tracking-[-0.04em] lg:text-[clamp(3.5rem,min(6.6vw,11.5svh),6rem)]">
+      {/* Pulled up under the sticky header (4.125rem tall) so it starts at the very top and fills the screen. */}
+      <section className="relative -mt-[4.125rem] flex min-h-svh flex-col pt-20 wide:pr-[46%]">
+        <div className="ml-auto flex w-full max-w-[46rem] flex-col justify-center px-[clamp(1.25rem,4vw,3.5rem)] py-6 md:py-8 wide:flex-1 wide:pr-8 wide:short:py-5">
+          <h1 className="text-[clamp(3rem,min(13.5vw,7.5svh),6rem)] font-bold leading-[0.93] tracking-[-0.04em] wide:text-[clamp(3.25rem,min(6.6vw,10.5svh),6rem)]">
             {hero.headline.map((line, i) => <span key={line} style={{ "--delay": `${[0, 70, 120][i]}ms`, "--rise": "1.75rem" } as React.CSSProperties} className={`settle block ${i === 2 ? "max-w-[6em] text-forest" : ""}`}>{line}</span>)}
           </h1>
-          <p style={{ "--delay": "180ms" } as React.CSSProperties} className="settle mt-6 max-w-[33rem] text-[1.0625rem] leading-relaxed text-moss lg:text-lg"><strong className="font-semibold text-ink">{hero.label}</strong> {hero.text}</p>
-          <div style={{ "--delay": "220ms", "--rise": "0.5rem" } as React.CSSProperties} className="settle mt-8 flex flex-wrap gap-2 sm:gap-3">
+          <p style={{ "--delay": "180ms" } as React.CSSProperties} className="settle mt-5 max-w-[33rem] md:mt-6 text-[1.0625rem] leading-relaxed text-moss lg:text-lg"><strong className="font-semibold text-ink">{hero.label}</strong> {hero.text}</p>
+          <div style={{ "--delay": "220ms", "--rise": "0.5rem" } as React.CSSProperties} className="settle mt-6 flex flex-wrap md:mt-8 wide:short:mt-6 gap-2 sm:gap-3">
             <DownloadButton className="flex h-14 items-center rounded-full press bg-forest px-5 font-bold text-white hover:bg-forest-deep sm:px-7">{hero.download}</DownloadButton>
             <WaitlistButton className="press h-14 rounded-full border-2 border-forest px-5 font-bold text-forest hover:bg-forest hover:text-white sm:px-7">{hero.waitlist}</WaitlistButton>
           </div>
         </div>
-        <HeroWall className="lg:absolute lg:bottom-0 lg:right-0 lg:top-22 lg:w-[46%]" />
+        <HeroWall className="flex-1 wide:absolute wide:bottom-0 wide:right-0 wide:top-[6.375rem] wide:w-[46%]" />
       </section>
 
       <Problem />

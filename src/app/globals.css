@@ -20,6 +20,8 @@
 
 /* Short windows, where the opening screen has little height to share. */
 @custom-variant short (@media (max-height: 760px));
+/* Room for the opening text and the wall of faces side by side. Upright tablets stack them instead. */
+@custom-variant wide (@media (min-width: 64rem) and (min-aspect-ratio: 6/5));
 
 @layer base {
   html { scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
