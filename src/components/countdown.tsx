@@ -18,7 +18,8 @@ export function Countdown({ startedAt, opensAt, serverNow, phones, children }: {
       const now = opensAt - (Date.now() + ahead);
       setLeft(now);
       if (now > 0) timer = window.setTimeout(tick, now % 1000 || 1000);
-      // Spread out, so visitors do not all reload at once.
+      // Someone may be filling in the form at midnight, so wait for it to close. The spread keeps visitors from all reloading at once.
+      else if (document.querySelector("dialog[open]")) timer = window.setTimeout(tick, 1000);
       else timer = window.setTimeout(() => location.reload(), 1000 + Math.random() * 2000);
     };
     tick();
