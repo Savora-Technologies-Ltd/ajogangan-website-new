@@ -45,6 +45,8 @@ export const hero = {
 export const countdown = {
   pause: "Pause the fireworks",
   play: "Play the fireworks",
+  unmute: "Turn on the fireworks sound",
+  mute: "Turn off the fireworks sound",
   title: "Opening on New Year's Day",
   headline: "A better Ajo starts with the new year.",
   text: "Our new website opens at 12 midnight on New Year’s Day, Nigerian time.",

@@ -2,9 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import { countdown } from "@/content/site";
+import { createFireworkSound, type FireworkSound } from "@/lib/firework-sound";
 
 const colours = ["#005f4b", "#0a7d63", "#9fe870", "#6cc24a", "#9fe870"];
 const between = (a: number, b: number) => a + Math.random() * (b - a);
+
+const control = "press absolute top-4 hidden size-11 place-items-center rounded-full bg-cloud text-moss hover:bg-fog md:top-8 motion-safe:[.js_&]:grid short:top-3";
 
 type Rocket = { x: number; from: number; to: number; age: number; colour: string };
 type Spark = { x: number; y: number; vx: number; vy: number; age: number; life: number; colour: string };
@@ -13,8 +16,21 @@ type Spark = { x: number; y: number; vx: number; vy: number; age: number; life: 
 export function Fireworks({ finale }: { finale: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [playing, setPlaying] = useState(true);
+  const [heard, setHeard] = useState(false);
+  const sound = useRef<FireworkSound>(null); // made on the first tap of the sound button
   const busy = useRef(finale);
   useEffect(() => { busy.current = finale; }, [finale]);
+  useEffect(() => () => { sound.current?.close(); }, []);
+
+  const toggleSound = () => {
+    if (heard) sound.current?.off();
+    else {
+      sound.current ??= createFireworkSound();
+      sound.current.on();
+      setPlaying(true);
+    }
+    setHeard(!heard);
+  };
 
   useEffect(() => {
     const el = canvas.current;
@@ -39,10 +55,12 @@ export function Fireworks({ finale }: { finale: boolean }) {
     const launch = () => {
       side = -side;
       const inset = between(0.04, 0.17) * width;
+      sound.current?.launch(side * 0.6);
       rockets.push({ x: side < 0 ? inset : width - inset, from: height - 40, to: between(0.12, 0.55) * height, age: 0, colour: colours[Math.floor(Math.random() * colours.length)] });
     };
     const burst = ({ x, to, colour }: Rocket) => {
       const ring = Math.random() < 0.3;
+      sound.current?.burst((x / width) * 1.2 - 0.6);
       const second = colours[Math.floor(Math.random() * colours.length)];
       const count = ring ? 44 : 96;
       for (let i = 0; i < count; i++) {
@@ -101,7 +119,13 @@ export function Fireworks({ finale }: { finale: boolean }) {
   return (
     <>
       <canvas ref={canvas} className="pointer-events-none absolute inset-0 -z-10 size-full" aria-hidden />
-      <button type="button" onClick={() => setPlaying(!playing)} aria-label={playing ? countdown.pause : countdown.play} className="press absolute right-4 top-4 hidden size-11 place-items-center rounded-full bg-cloud text-moss hover:bg-fog md:right-8 md:top-8 motion-safe:[.js_&]:grid short:top-3">
+      <button type="button" onClick={toggleSound} aria-label={heard ? countdown.mute : countdown.unmute} className={`${control} left-4 md:left-auto md:right-21`}>
+        <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor" />
+          <path d={heard ? "M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" : "M16 9.5l5 5M21 9.5l-5 5"} />
+        </svg>
+      </button>
+      <button type="button" onClick={() => setPlaying(!playing)} aria-label={playing ? countdown.pause : countdown.play} className={`${control} right-4 md:right-8`}>
         <svg viewBox="0 0 24 24" className="size-5" fill="currentColor" aria-hidden><path d={playing ? "M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" : "M8 5v14l11-7z"} /></svg>
       </button>
     </>
