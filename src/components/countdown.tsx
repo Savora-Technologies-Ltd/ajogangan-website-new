@@ -62,7 +62,7 @@ export function Countdown({ startedAt, opensAt, serverNow, phones, children }: {
           {phones}
         </div>
       </div>
-      <div className="h-14 bg-fog md:h-20 short:h-12" aria-hidden><div className="loom cloth h-full" style={{ "--woven": woven } as React.CSSProperties} /></div>
+      <div className="h-7 bg-fog md:h-10 short:h-6" aria-hidden><div className="loom cloth h-full" style={{ "--woven": woven } as React.CSSProperties} /></div>
     </>
   );
 }
