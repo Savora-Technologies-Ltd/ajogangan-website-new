@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { Analytics } from "@vercel/analytics/next";
 import { CookieConsent } from "@/components/cookie-consent";
 import { Dialogs } from "@/components/dialogs";
 import { Footer } from "@/components/footer";
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Dialogs qr={<QrCode className="size-40" />} />
         <CookieConsent />
         <RevealOnScroll />
+        <Analytics />
       </body>
     </html>
   );
