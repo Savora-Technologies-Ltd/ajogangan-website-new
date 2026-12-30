@@ -7,7 +7,8 @@ Next.js (App Router), TypeScript, Tailwind, GSAP and Three.js. Needs Node 20 or 
     npm run dev
 
 - **Change wording:** edit `src/content/site.ts`. Lines marked TODO need a decision from the team.
-- **Articles and legal pages:** `src/content/articles.ts` and `src/content/legal.ts`. An article's `slug` is its address.
+- **Blog:** posts come from Sanity once its project ID is in `src/content/blog.json`, and the site checks for changes every minute. Until then it shows `src/content/articles.ts`. The editor and its guide are in `studio/`.
+- **Legal pages:** `src/content/legal.ts`.
 - **Forms:** both save to a Google Sheet through the script in `google-sheet/`. Follow `google-sheet/README.md`, then set `FORMS_WEBHOOK_URL` and `FORMS_WEBHOOK_SECRET`. The site reports success only when the script replies `{ "saved": true }`. Until both are set, the forms say the details were not saved.
 - **Old addresses:** redirects and removed WordPress demo pages are listed in `next.config.ts`.
 - **Hosting:** needs a Node server or a Next.js host (forms, `/download/` and redirects run on the server). `NEXT_PUBLIC_SITE_URL` is read at build time.

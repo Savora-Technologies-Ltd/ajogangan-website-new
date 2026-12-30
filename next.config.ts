@@ -11,7 +11,7 @@ const trial = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: ${google}`,
+  `img-src 'self' data: https://cdn.sanity.io ${google}`,
   "font-src 'self'",
   `connect-src 'self' ${google}`,
   "frame-src https://www.googletagmanager.com",

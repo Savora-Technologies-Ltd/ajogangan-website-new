@@ -1,11 +1,13 @@
 import type { MetadataRoute } from "next";
-import { articles } from "@/content/articles";
 import { site } from "@/content/site";
+import { getPosts } from "@/lib/posts";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 60;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages = ["/", "/about/", "/insights/", "/contact-us/", "/privacy-policy/", "/terms-conditions/"];
   return [
     ...pages.map((path) => ({ url: `${site.url}${path}` })),
-    ...articles.map((article) => ({ url: `${site.url}/${article.slug}/`, lastModified: article.modified })),
+    ...(await getPosts()).map((article) => ({ url: `${site.url}/${article.slug}/`, lastModified: article.modified })),
   ];
 }
