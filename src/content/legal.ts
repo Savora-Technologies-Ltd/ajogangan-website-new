@@ -1,5 +1,7 @@
 /**
- * Legal pages, taken word for word from the Word documents supplied on 30 December 2026.
+ * Legal pages, taken word for word from the Word documents supplied on 30 December 2026,
+ * with four corrections the company asked for afterwards: no square brackets in the privacy policy, and in the terms the
+ * effective date, the privacy email address and the meaning of BVN.
  * Do not change the wording without legal approval.
  * Format: a blank line starts a new block, "## " and "### " are headings, "- " a list item, "|| " a table row
  * (columns split by " || "), "> " a paragraph in the notice box, **text** is bold.
@@ -17,7 +19,7 @@ The provisions contained in this Privacy Policy supersede all previous notices a
 
 This Privacy Policy serves to set out our approach to personal data, inclusive of personal data of our Users. This Privacy Policy applies to all systems, operations, and processes of Savora and AjoGangan that involve the collection, use, storage, and disclosure of personal information of our Users.
 
-This Privacy Policy applies to your access to and use of our website at [https://www.savoratechnologiesltd.com/ / https://ajogangan.com] and all affiliated websites, web portals, and mobile applications owned and operated by Savora Technologies Limited, including the AjoGangan platform (collectively, the "Platform" or "Website"), as well as all other online services, digital rotating savings (Ajo/Esusu) group management tools, automated contribution and payout services, sales, marketing, promotional events, and social media activities (together with the Platform, our "Services"). Currently, our Services operate in the Federal Republic of Nigeria and are available to Users who hold valid Nigerian bank accounts and meet our Know-Your-Customer (KYC) verification requirements. For our Users, this Privacy Policy forms an integral part of the Savora and AjoGangan Terms and Conditions.
+This Privacy Policy applies to your access to and use of our website at https://www.savoratechnologiesltd.com/ / https://ajogangan.com and all affiliated websites, web portals, and mobile applications owned and operated by Savora Technologies Limited, including the AjoGangan platform (collectively, the "Platform" or "Website"), as well as all other online services, digital rotating savings (Ajo/Esusu) group management tools, automated contribution and payout services, sales, marketing, promotional events, and social media activities (together with the Platform, our "Services"). Currently, our Services operate in the Federal Republic of Nigeria and are available to Users who hold valid Nigerian bank accounts and meet our Know-Your-Customer (KYC) verification requirements. For our Users, this Privacy Policy forms an integral part of the Savora and AjoGangan Terms and Conditions.
 
 This Privacy Policy applies to your use of our Services regardless of the means of access—whether through a desktop computer, laptop, mobile phone, tablet, or other consumer electronic device (each, a "Device"). This Privacy Policy also applies to your offline interactions with Savora and AjoGangan.
 
@@ -45,7 +47,7 @@ We process your Personal Information under one or more of the lawful bases recog
 
 ### 3.1 Consent
 
-By accessing our Services and voluntarily providing us with your Personal Information, you consent to the collection, processing, and use of your information in accordance with this Privacy Policy so that we can deliver and personalize our Services accurately. You may withdraw your consent at any time by sending a written request to [support@ajogangan.com] or calling [+234 809 994 5679]. Please note that if you do not consent to—or subsequently withdraw consent for—the collection, use, or disclosure of essential Personal Information, we may be unable to provide you with access to AjoGangan or certain features of our Services.
+By accessing our Services and voluntarily providing us with your Personal Information, you consent to the collection, processing, and use of your information in accordance with this Privacy Policy so that we can deliver and personalize our Services accurately. You may withdraw your consent at any time by sending a written request to support@ajogangan.com or calling +234 809 994 5679. Please note that if you do not consent to—or subsequently withdraw consent for—the collection, use, or disclosure of essential Personal Information, we may be unable to provide you with access to AjoGangan or certain features of our Services.
 
 ### 3.2 Contractual Obligations
 
@@ -189,7 +191,7 @@ Under the Nigeria Data Protection Act (NDPA) 2023, you have the following rights
 
 ## 12. GRIEVANCE REDRESS PROCEDURE
 
-Any complaints, questions, or data subject rights requests regarding the processing of your Personal Information by Savora or AjoGangan should be directed to our Customer Support team at [support@ajogangan.com] or [+234 809 994 5679], or directly to our Data Protection Officer (DPO) at [dpo@savoratechnologiesltd.com / compliance@savoratechnologiesltd.com].
+Any complaints, questions, or data subject rights requests regarding the processing of your Personal Information by Savora or AjoGangan should be directed to our Customer Support team at support@ajogangan.com or +234 809 994 5679, or directly to our Data Protection Officer (DPO) at dpo@savoratechnologiesltd.com / compliance@savoratechnologiesltd.com.
 
 We are committed to resolving all privacy complaints and rights requests promptly. Upon receiving a complaint or request, we will acknowledge receipt within seventy-two (72) hours and strive to resolve the matter fully within one (1) month. Where additional time is required due to the complexity or volume of requests, we will notify you of the extension and the reasons for it within the initial one-month period.
 
@@ -202,13 +204,15 @@ Subject to applicable law, Savora Technologies Limited may update or revise this
 If you have any questions, comments, or concerns regarding this Privacy Policy or how Savora Technologies Limited and AjoGangan handle your Personal Information, please contact us through any of the following channels:
 
 || **Data Controller:** || Savora Technologies Limited (Operator of AjoGangan)
-|| **Registered / Office Address:** || [KM 23, Lekki-Epe Expressway, Abraham Adesanya, Ajah, Lagos State, Nigeria.]
-|| **Customer Support:** || Email: [support@savoratechnologiesltd.com / support@ajogangan.com] | Phone: [ +234 809 994 5679]
-|| **Data Protection Officer (DPO):** || Email: [dpo@savoratechnologiesltd.com / compliance@savoratechnologiesltd.com]
+|| **Registered / Office Address:** || KM 23, Lekki-Epe Expressway, Abraham Adesanya, Ajah, Lagos State, Nigeria.
+|| **Customer Support:** || Email: support@savoratechnologiesltd.com / support@ajogangan.com | Phone: +234 809 994 5679
+|| **Data Protection Officer (DPO):** || Email: dpo@savoratechnologiesltd.com / compliance@savoratechnologiesltd.com
 `;
 
 export const termsAndConditions = `
 **SAVORA TECHNOLOGIES LIMITED & AJOGANGAN PLATFORM**
+
+**Effective Date:** November 1, 2026
 
 > **IMPORTANT LEGAL NOTICE & BINDING COMMITMENT**
 > Please read these Terms and Conditions carefully before registering for, accessing, or using the AjoGangan platform. By creating an account, completing KYC verification, funding a digital wallet, subscribing to a Thrift or Target Savings plan, or joining a Savings Circle, you enter into a legally binding contract with Savora Technologies Limited. In particular, joining a Savings Circle imposes an unconditional legal obligation to complete all scheduled contribution cycles until the full rotation ends, backed by irrevocable direct-debit mandates, cross-circle offset rights, and Credit Bureau reporting.
@@ -232,7 +236,7 @@ export const termsAndConditions = `
 - **"AjoGangan / Ajo":** The proprietary digital rotating savings, thrift, target savings, and credit software ecosystem operated by Savora Technologies Limited.
 - **"Ajo Trust Score":** Savora's proprietary behavioral and creditworthiness rating assigned to each User based on KYC depth, contribution timeliness, Circle completion history, and default record.
 - **"AML/CFT/CPF":** Anti-Money Laundering, Combating the Financing of Terrorism, and Countering Proliferation Financing obligations under Nigerian law and CBN regulations.
-- **"BVN":** Biometric Verification Number issued through the Nigeria Inter-Bank Settlement System (NIBSS) under CBN guidelines.
+- **"BVN":** Bank Verification Number issued through the Nigeria Inter-Bank Settlement System (NIBSS) under CBN guidelines.
 - **"CBN":** The Central Bank of Nigeria, established pursuant to the Central Bank of Nigeria Act 2007.
 - **"Circle Administrator / Admin":** A verified User who initiates, configures parameters for, invites participants to, and coordinates a Savings Circle.
 - **"Circle Member / Member":** Any verified User who joins a Savings Circle and commits to making recurring Contributions in exchange for a scheduled rotational Payout.
@@ -410,7 +414,7 @@ export const termsAndConditions = `
 
 **13.5 Security Safeguards & Cross-Border Transfers:** Your data is protected using 256-bit AES encryption at rest, TLS 1.3 encryption in transit, multi-factor authentication, strict role-based access controls, and periodic vulnerability audits. Any cross-border storage, remittance processing, or international transfer occurs strictly in jurisdictions with adequate data protection safeguards or under NDPC-approved Standard Contractual Clauses.
 
-**13.6 Retention & Data Subject Rights:** In compliance with CBN and Money Laundering Act record-keeping rules, KYC, call recording, and transaction records are retained for a minimum of five (5) to seven (7) years following Account closure. Under the NDPA 2023, you have the right to access, rectify, erase (subject to statutory retention laws), restrict processing, port your data, or lodge a complaint with the NDPC. Privacy requests may be submitted to privacy@savoratech.com.
+**13.6 Retention & Data Subject Rights:** In compliance with CBN and Money Laundering Act record-keeping rules, KYC, call recording, and transaction records are retained for a minimum of five (5) to seven (7) years following Account closure. Under the NDPA 2023, you have the right to access, rectify, erase (subject to statutory retention laws), restrict processing, port your data, or lodge a complaint with the NDPC. Privacy requests may be submitted to privacy@savoratechnologiesltd.com.
 
 ## 14. SUSPENSION, ACCOUNT CLOSURE & INDEMNIFICATION
 
