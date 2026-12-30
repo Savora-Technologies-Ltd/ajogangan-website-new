@@ -27,7 +27,7 @@ export function AppWalkthrough() {
       <div ref={root} className="wrap grid gap-10 pb-24 md:pb-32 lg:grid-cols-[1fr_1.15fr] lg:gap-x-20">
         <h2 className="headline lg:self-end">{walkthrough.headline.map((line) => <span key={line} className="block">{line}</span>)}</h2>
         <div className="grid place-items-center rounded-[2rem] bg-mist py-10 md:py-14 lg:col-start-2 lg:row-span-2 lg:row-start-1">
-          <PhoneFrame className="w-48 md:w-64 lg:w-72">
+          <PhoneFrame view="angle" className="w-[min(74vw,20rem)] md:w-80 lg:w-[23rem]">
             {walkthrough.items.map((item, i) => {
               const shown = i === active || i === previous;
               return (
@@ -37,7 +37,7 @@ export function AppWalkthrough() {
                   onAnimationEnd={(event) => { if (event.animationName === "screen-out") setStep((step) => ({ ...step, previous: -1 })); }}
                   aria-hidden={i !== active}
                 >
-                  <AppScreen screen={item.screen} className={shown ? "screen-read" : ""} style={playState} sizes="(min-width: 1024px) 274px, (min-width: 768px) 242px, 178px" />
+                  <AppScreen screen={item.screen} className={shown ? "screen-read" : ""} style={playState} sizes="(min-width: 1024px) 300px, (min-width: 768px) 260px, 60vw" />
                 </div>
               );
             })}
