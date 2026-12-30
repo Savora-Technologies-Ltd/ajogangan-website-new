@@ -2,34 +2,50 @@
 
 import { useEffect, useRef, useState } from "react";
 import { countdown } from "@/content/site";
-import { createFireworkSound, type FireworkSound } from "@/lib/firework-sound";
+import { createCountdownSound, type CountdownSound } from "@/lib/countdown-sound";
 
 const colours = ["#005f4b", "#0a7d63", "#9fe870", "#6cc24a", "#9fe870"];
 const between = (a: number, b: number) => a + Math.random() * (b - a);
 
-const control = "press absolute top-4 hidden size-11 place-items-center rounded-full bg-cloud text-moss hover:bg-fog md:top-8 motion-safe:[.js_&]:grid short:top-3";
+const control = "press absolute top-4 hidden size-11 place-items-center rounded-full bg-cloud text-moss hover:bg-fog md:top-8 short:top-3";
+const choice = "countdown-sound"; // remembers "off" until the tab is closed
 
 type Rocket = { x: number; from: number; to: number; age: number; colour: string };
 type Spark = { x: number; y: number; vx: number; vy: number; age: number; life: number; colour: string };
 
-/** Fireworks behind the countdown, rising from the cloth. `finale` sends up more. Not shown to visitors who ask for less motion. */
+/** Fireworks behind the countdown, rising from the cloth, with sound. `finale` sends up more. Visitors who ask for less motion get the music only. */
 export function Fireworks({ finale }: { finale: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [playing, setPlaying] = useState(true);
-  const [heard, setHeard] = useState(false);
-  const sound = useRef<FireworkSound>(null); // made on the first tap of the sound button
+  const [heard, setHeard] = useState<"off" | "waiting" | "on">("off");
+  const sound = useRef<CountdownSound>(null);
   const busy = useRef(finale);
   useEffect(() => { busy.current = finale; }, [finale]);
-  useEffect(() => () => { sound.current?.close(); }, []);
+
+  // Sound is on from the start. Where the browser holds it back, the first tap, click or key anywhere lets it through.
+  useEffect(() => {
+    const isMuted = () => { try { return sessionStorage.getItem(choice) === "off"; } catch { return false; } };
+    const made = createCountdownSound((on) => setHeard(on ? "on" : "off"));
+    sound.current = made;
+    if (isMuted()) made.want(false);
+    const hint = window.setTimeout(() => { if (!isMuted()) setHeard((now) => (now === "on" ? now : "waiting")); }, 700);
+    const events = ["pointerdown", "pointerup", "touchend", "click", "keydown"];
+    const unlock = (event: Event) => {
+      if (!(event.target instanceof Element && event.target.closest("[data-sound]"))) made.want(!isMuted());
+    };
+    events.forEach((name) => window.addEventListener(name, unlock, { passive: true }));
+    return () => {
+      clearTimeout(hint);
+      events.forEach((name) => window.removeEventListener(name, unlock));
+      made.close();
+    };
+  }, []);
 
   const toggleSound = () => {
-    if (heard) sound.current?.off();
-    else {
-      sound.current ??= createFireworkSound();
-      sound.current.on();
-      setPlaying(true);
-    }
-    setHeard(!heard);
+    const on = heard !== "on";
+    try { sessionStorage.setItem(choice, on ? "on" : "off"); } catch {}
+    sound.current?.want(on);
+    if (!on) setHeard("off");
   };
 
   useEffect(() => {
@@ -86,7 +102,7 @@ export function Fireworks({ finale }: { finale: boolean }) {
       next -= step;
       if (next <= 0 && !document.querySelector("dialog[open]")) {
         launch();
-        next = busy.current ? between(0.25, 0.45) : between(1, 1.7);
+        next = busy.current ? between(0.25, 0.45) : between(1.3, 2.3);
       }
       pen.clearRect(0, 0, width, height);
       rockets = rockets.filter((rocket) => {
@@ -119,13 +135,14 @@ export function Fireworks({ finale }: { finale: boolean }) {
   return (
     <>
       <canvas ref={canvas} className="pointer-events-none absolute inset-0 -z-10 size-full" aria-hidden />
-      <button type="button" onClick={toggleSound} aria-label={heard ? countdown.mute : countdown.unmute} className={`${control} left-4 md:left-auto md:right-21`}>
+      {heard === "waiting" && <p className="absolute right-34 top-13.5 hidden -translate-y-1/2 text-sm font-medium text-moss md:block short:top-8.5" aria-hidden>{countdown.waiting}</p>}
+      <button type="button" data-sound onClick={toggleSound} aria-label={heard === "on" ? countdown.mute : countdown.unmute} className={`${control} [.js_&]:grid left-4 md:left-auto md:right-21 ${heard === "waiting" ? "sound-waiting" : ""}`}>
         <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
           <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor" />
-          <path d={heard ? "M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" : "M16 9.5l5 5M21 9.5l-5 5"} />
+          <path d={heard === "on" ? "M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" : "M16 9.5l5 5M21 9.5l-5 5"} />
         </svg>
       </button>
-      <button type="button" onClick={() => setPlaying(!playing)} aria-label={playing ? countdown.pause : countdown.play} className={`${control} right-4 md:right-8`}>
+      <button type="button" onClick={() => setPlaying(!playing)} aria-label={playing ? countdown.pause : countdown.play} className={`${control} right-4 md:right-8 motion-safe:[.js_&]:grid`}>
         <svg viewBox="0 0 24 24" className="size-5" fill="currentColor" aria-hidden><path d={playing ? "M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" : "M8 5v14l11-7z"} /></svg>
       </button>
     </>
