@@ -115,7 +115,8 @@ export const audiences = {
 export const security = {
   headline: "Your security is our priority.",
   items: [
-    { title: "Verified members", text: "All users complete BVN, valid ID and liveness verification to ensure trusted participation across every savings group." },
+    // Identity checks here and in the FAQ follow section 4.2 of the terms. Keep them in step.
+    { title: "Verified members", text: "Members verify their BVN or NIN and take a selfie before their full wallet is activated. High-value circles need extra checks, including a government photo ID and a live face check." },
     { title: "Encrypted transactions", text: "All payments and financial data are protected using industry-standard encryption to keep your information safe." },
     { title: "Fraud monitoring", text: "Advanced monitoring systems help detect and prevent suspicious activity across the platform." },
   ],
@@ -127,7 +128,7 @@ export const faq = {
     {
       q: "Is my money safe?",
       // TODO: add the bank partner once confirmed. The live FAQ says Providus Bank, the app image shows Wema Bank.
-      a: "Every user completes BVN, valid ID and liveness verification. Payments and financial data are encrypted, and monitoring systems help detect suspicious activity. AjoGangan provides the tools to organise and manage your savings experience.",
+      a: "Members verify their BVN or NIN and take a selfie before their full wallet is activated, and high-value circles need extra checks. Payments and financial data are encrypted, and monitoring systems help detect suspicious activity. AjoGangan provides the tools to organise and manage your savings experience.",
     },
     { q: "Can I create my own Ajo group?", a: "Yes. You can create your own savings circle, invite members and manage contributions from one place." },
     { q: "Can I save by myself?", a: "Absolutely. Alongside your Ajo, you can also use Target Savings and SafeLock to save towards your personal goals." },
