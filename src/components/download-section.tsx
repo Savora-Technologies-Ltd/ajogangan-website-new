@@ -6,19 +6,17 @@ import { QrCode } from "./qr-code";
 export function DownloadSection() {
   return (
     <section id="download" className="overflow-hidden bg-cloud">
-      <div className="wrap grid lg:grid-cols-[1fr_1.25fr] lg:gap-10">
-        <div className="pt-20 md:pt-28 lg:pb-28">
-          <h2 className="text-[clamp(2.75rem,1.4rem+5.6vw,6rem)] font-bold leading-[0.95] tracking-[-0.04em]">{closing.headline.map((line) => <span key={line} className="block">{line}</span>)}</h2>
-          <p className="mt-6 max-w-md text-lg">{closing.text}</p>
-          <div className="mt-10 flex items-center gap-7">
-            <QrCode className="hidden size-36 shrink-0 md:block" />
-            <div>
-              <p className="mb-4 hidden max-w-60 md:block">{closing.qr}</p>
-              <StoreBadges />
-            </div>
+      <div className="wrap flex flex-col items-center pt-20 text-center md:pt-24">
+        <h2 className="text-[clamp(2.25rem,0.6rem+7.2vw,6rem)] font-bold leading-none tracking-[-0.04em]">{closing.headline.map((line) => <span key={line} className="block whitespace-nowrap">{line}</span>)}</h2>
+        <p className="mt-6 max-w-xl text-balance text-lg">{closing.text}</p>
+        <div className="mt-10 flex items-center gap-7">
+          <QrCode className="hidden size-36 shrink-0 md:block" />
+          <div className="md:text-left">
+            <p className="mb-4 hidden md:block">{closing.qr}</p>
+            <StoreBadges className="justify-center md:justify-start" />
           </div>
         </div>
-        <div className="mt-12 flex flex-col justify-end lg:mt-24">
+        <div className="mt-12 w-full max-w-3xl md:mt-16">
           <Gathering />
         </div>
       </div>
