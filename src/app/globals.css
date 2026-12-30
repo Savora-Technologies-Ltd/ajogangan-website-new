@@ -100,10 +100,11 @@ html:not(.js) .phone-arrow { display: none; }
 .countdown { --digits: calc(var(--units) * 1.24 + (var(--units) - 1) * 0.46); display: flex; font-size: min(17svh, (100vw - 2 * clamp(1.25rem, 4vw, 3.5rem)) / var(--digits), 77rem / var(--digits)); }
 .countdown-digit { display: inline-grid; width: 0.62em; justify-items: center; overflow: clip; overflow-clip-margin: 0.02em; }
 .countdown-colon { width: 0.46em; text-align: center; line-height: 0.74; color: var(--color-moss); } /* raised to the middle of the numbers */
-.countdown-phones { width: 100%; max-width: 40rem; margin-inline: auto; }
+.countdown-phones { width: 100%; max-width: 40rem; margin: 1.25rem auto 0; overflow-y: clip; }
 @media (max-width: 40rem) { .countdown-phones { width: 106vw; margin-inline: calc(50% - 53vw); } }
-@media (min-width: 64rem) and (min-aspect-ratio: 6/5) { .countdown-phones { width: max(16rem, (100svh - 14.6svh - var(--above, 27.75rem)) * 1.89); max-width: 60rem; } } /* the height left under the numbers and the rest */
-@media (max-height: 760px) { .countdown-phones { --above: 22.25rem; } }
+/* On wide screens they get the height left over (14.6svh is the numbers). A short window shows less of them instead of shrinking them. */
+@media (min-width: 64rem) and (min-aspect-ratio: 6/5) { .countdown-phones { --room: max(6.5rem, 100svh - 14.6svh - var(--above, 32.25rem)); width: max(30rem, var(--room) * 1.89); max-width: 60rem; max-height: var(--room); } }
+@media (max-height: 760px) { .countdown-phones { --above: 26.5rem; margin-top: 1rem; } }
 /* Woven from left to right over the whole wait, and finished as the site opens. */
 .loom { clip-path: inset(0 calc(100% - var(--woven) * 100%) 0 0); }
 /* A light runs along the cloth to the edge being woven, which glows as it arrives. Without motion only the edge glows. */

@@ -20,11 +20,8 @@ export default async function CountdownPage() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/brand/ajogangan-logo.svg" alt={site.name} width={200} height={72} className="h-auto w-32 md:w-40 short:w-28" />
       </div>
-      <Countdown startedAt={startedAt} opensAt={opensAt} serverNow={now()} phones={<AppTrio className="countdown-phones" />}>
-        <div className="flex flex-col items-center gap-4 md:flex-row md:gap-3">
-          <WaitlistButton className="press h-13 shrink-0 rounded-full bg-forest px-7 font-bold text-white hover:bg-forest-deep">{hero.waitlist}</WaitlistButton>
-          <StoreBadges className="justify-center" />
-        </div>
+      <Countdown startedAt={startedAt} opensAt={opensAt} serverNow={now()} app={<><StoreBadges className="justify-center" /><div className="countdown-phones"><AppTrio /></div></>}>
+        <WaitlistButton className="press h-13 shrink-0 rounded-full bg-forest px-7 font-bold text-white hover:bg-forest-deep short:h-11">{hero.waitlist}</WaitlistButton>
       </Countdown>
       <Dialogs qr={<QrCode className="size-40" />} />
       <RevealOnScroll />

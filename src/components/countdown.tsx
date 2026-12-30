@@ -6,7 +6,7 @@ import { countdown } from "@/content/site";
 const two = (n: number) => String(n).padStart(2, "0");
 
 /** Counts by the server's clock, so a visitor whose own clock is wrong still sees the right time. */
-export function Countdown({ startedAt, opensAt, serverNow, phones, children }: { startedAt: number; opensAt: number; serverNow: number; phones: React.ReactNode; children: React.ReactNode }) {
+export function Countdown({ startedAt, opensAt, serverNow, app, children }: { startedAt: number; opensAt: number; serverNow: number; app: React.ReactNode; children: React.ReactNode }) {
   const [left, setLeft] = useState(opensAt - serverNow);
 
   useEffect(() => {
@@ -57,7 +57,7 @@ export function Countdown({ startedAt, opensAt, serverNow, phones, children }: {
         </div>
         <p className="mb-5 mt-7 text-balance text-lg text-ink md:mt-10 lg:text-xl wide:mt-6 short:mb-4 short:mt-4">{seconds ? countdown.text : countdown.opening}</p>
         {children}
-        <div className="mt-auto w-full pt-8 short:pt-5">{phones}</div>
+        <div className="mt-auto w-full pt-10 wide:pt-8 short:pt-5">{app}</div>
       </div>
       <div className="relative h-7 bg-fog md:h-10 short:h-6" style={{ "--woven": woven } as React.CSSProperties} aria-hidden>
         <div className="loom cloth relative h-full" />
