@@ -112,28 +112,29 @@ export const audiences = {
   ],
 };
 
-/** TODO: add the real screenshots to public/screens and set `image` to the file name without its ending. Until then a marked empty frame shows, so do not publish. */
-export type Screen = { name: string; shows: string; image?: string };
+/** App screens in public/screens, drawn 393 wide. Taller than 852 means the screen scrolls inside the phone. */
+export type Screen = { image: string; height: number; alt: string };
+type AppStep = { title: string; text: string; screen: Screen };
 
 export const appScreens = {
   headline: ["See it", "in the app."],
   text: "Your circle, your contributions and your payouts, on your phone.",
   items: [
-    { title: "See whose turn is next", text: "Every member and every payout date, in one place.", screen: { name: "Savings circle", shows: "Members, payout order and the current round" } },
-    { title: "Know who has paid", text: "No more chasing messages or checking a notebook.", screen: { name: "Contribution record", shows: "Who has paid, with dates and amounts" } },
-    { title: "Follow every payout", text: "See when it was sent and who received it.", screen: { name: "Payout received", shows: "The payout, or the wallet after it arrives" } },
-    { title: "Save for yourself too", text: "Set a goal and watch it grow.", screen: { name: "Target Savings", shows: "One personal goal and its progress" } },
-  ] as { title: string; text: string; screen: Screen }[],
+    { title: "See when it’s your turn", text: "Your slot, your payout date and how many members have paid.", screen: { image: "payout-position", height: 1346, alt: "Group details in the AjoGangan app, with the payout slot, the payout date and the contributions so far" } },
+    { title: "Know who has paid", text: "See who still owes this round and send a reminder.", screen: { image: "payments", height: 1695, alt: "Round payments in the AjoGangan app, with unpaid members, reminder buttons and the payout schedule" } },
+    { title: "Follow every payout", text: "Each contribution and payout is listed as it happens.", screen: { image: "group-activity", height: 986, alt: "Group activity in the AjoGangan app, listing contributions received and payouts" } },
+    { title: "Save for yourself too", text: "Set a goal and watch it grow.", screen: { image: "target-savings", height: 1050, alt: "A travel goal in the AjoGangan app, with the amount saved and recent contributions" } },
+  ] as AppStep[],
 };
 
 export const walkthrough = {
   headline: ["From first invite", "to payout."],
   items: [
-    { title: "Create a circle", text: "Set the amount, how often everyone pays and the payout order.", screen: { name: "Create a circle", shows: "Amount, frequency and payout order" } },
-    { title: "Invite your people", text: "Send a private link or code to the people you trust.", screen: { name: "Invite members", shows: "The invitation link or code" } },
-    { title: "Contribute", text: "Pay from your wallet when each contribution is due.", screen: { name: "Contribute", shows: "Paying a contribution from the wallet" } },
-    { title: "Get your payout", text: "When your turn comes, the pot goes to your wallet.", screen: { name: "Your payout", shows: "The payout arriving in the wallet" } },
-  ] as { title: string; text: string; screen: Screen }[],
+    { title: "Create a circle", text: "Set the amount, the number of slots and how often everyone pays.", screen: { image: "create-group", height: 1021, alt: "Setting up a group in the AjoGangan app" } },
+    { title: "Invite your people", text: "Share a link, then accept the people you want in.", screen: { image: "invite-members", height: 976, alt: "Payout slots, the invite link and a join request in the AjoGangan app" } },
+    { title: "Contribute", text: "Pay from your wallet and see every payment in one list.", screen: { image: "wallet", height: 852, alt: "The wallet in the AjoGangan app, with recent contributions" } },
+    { title: "Get your payout", text: "When your turn comes, the pot goes to your wallet.", screen: { image: "payout-received", height: 1275, alt: "A payout received in the AjoGangan app" } },
+  ] as AppStep[],
 };
 
 export const security = {

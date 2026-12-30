@@ -113,10 +113,21 @@
   @keyframes fade { from { opacity: 0; } }
   @keyframes ripple { from { opacity: 1; } to { opacity: 0; scale: 1.7; } }
 
-  /* App walkthrough: the next screen slides over the last one. The filling bar is also the timer. */
+  /* App screens. The long ones move inside their phone with the page. Browsers that cannot link the two play it once instead. */
+  .phones { view-timeline: --phones block; }
+  @supports (animation-timeline: --phones) {
+    .scroll-with-page { animation: screen-scroll linear both; animation-timeline: --phones; animation-range: cover 38% cover 72%; }
+  }
+  @supports not (animation-timeline: --phones) {
+    .phones[data-seen] .scroll-with-page { animation: screen-scroll 5s var(--ease-in-out) 1s both; }
+  }
+  @keyframes screen-scroll { to { translate: 0 var(--travel); } }
+
+  /* App walkthrough: the next screen slides over the last one, then scrolls. The filling bar is also the timer. */
   .screen-in { animation: screen-in 0.55s var(--ease-out); }
   .screen-out { animation: screen-out 0.55s var(--ease-out) forwards; }
-  .step-timer { animation: step-timer 4.5s linear forwards; }
+  .screen-read { animation: screen-scroll 3.4s var(--ease-in-out) 1.6s both; }
+  .step-timer { animation: step-timer 6.5s linear forwards; }
   @keyframes screen-in { from { translate: 100% 0; } }
   @keyframes screen-out { to { translate: -30% 0; visibility: hidden; } }
   @keyframes step-timer { from { scale: 0 1; } }
