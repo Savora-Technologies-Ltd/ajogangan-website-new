@@ -63,7 +63,6 @@ export function Problem() {
           <p className="mt-4 inline-block rounded-full bg-lime px-4 py-2 text-sm font-semibold text-ink">{record.footnote}</p>
         </figure>
       </div>
-      <p className="mt-6 text-sm">{problem.exampleNote}</p>
 
       <dl className="mt-12 border-t-2 border-ink">
         {problem.pairs.map((pair) => (

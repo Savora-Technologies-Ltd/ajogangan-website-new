@@ -125,9 +125,12 @@ html:not(.js) .phone-arrow { display: none; }
   .people > :nth-child(2) { transition-delay: 110ms; }
   .people > :nth-child(3) { transition-delay: 60ms; }
   .people > :nth-child(4) { transition-delay: 150ms; }
-  .people-front > * { transition-duration: 0.7s; }
   .js [data-reveal]:not([data-seen]) .people > * { translate: 0 60%; }
-  .js [data-reveal]:not([data-seen]) .people-front > * { translate: 0 100%; }
+  /* The three phones by the download buttons rise and fade in, left to right. */
+  .app-trio > * { transition: opacity 0.7s ease, translate 1s var(--ease-out); }
+  .app-trio > [data-phone="centre"] { transition-delay: 0.25s; }
+  .app-trio > [data-phone="right"] { transition-delay: 0.5s; }
+  .js .app-trio:not([data-seen]) > * { opacity: 0; translate: 0 24%; }
   .strike::after { transition: scale 0.45s var(--ease-in-out) 0.5s; }
   .js [data-reveal]:not([data-seen]) .strike::after { scale: 0 1; }
   .shackle { transition: translate 0.35s var(--ease-out) 0.35s; }

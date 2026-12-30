@@ -171,7 +171,6 @@ export function SavingsRound() {
                   ))}
                 </fieldset>
               </div>
-              <p className="mt-3 text-xs text-moss">{round.exampleNote}</p>
             </div>
           </div>
         </div>

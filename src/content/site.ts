@@ -38,7 +38,7 @@ export const hero = {
   waitlist: "Join the Waitlist",
   sceneDescription:
     "Ten members of an example Ajo. Each pays ₦10,000 into one pot of ₦100,000, and Amaka receives this round.",
-  pot: { label: "In the pot", turn: "Amaka receives this round", note: "Example group" },
+  pot: { label: "In the pot", turn: "Amaka receives this round" },
 };
 
 export const problem = {
@@ -65,7 +65,6 @@ export const problem = {
     ],
     footnote: "Amaka receives this round",
   },
-  exampleNote: "Example records",
   pairs: [
     { before: "Manual record keeping", after: "One organised record of every contribution." },
     { before: "Disputes over payouts", after: "Clear payment history and payout tracking." },
@@ -77,7 +76,6 @@ export const problem = {
 export const round = {
   headline: "How a round works",
   text: "Ten members. ₦10,000 each. One pot of ₦100,000 that goes to a different member every round.",
-  exampleNote: "Example group. Names and amounts are for illustration.",
   members: ["Amaka", "Bayo", "Chidi", "Dayo", "Efe", "Funmi", "Gozie", "Halima", "Ife", "Jide"],
   contribution: 10000,
   organiserQuestion: "Your organiser",
@@ -166,6 +164,7 @@ export const closing = {
   headline: ["Save together.", "Save for yourself."],
   text: "Helping Nigerians organise Ajo, build better saving habits and achieve their goals, one contribution at a time.",
   qr: "Scan with your phone camera to get the app.",
+  phones: "Three phones showing the AjoGangan app: the opening screen, account setup and the wallet",
 };
 
 export const footer = {
