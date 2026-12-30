@@ -3,7 +3,7 @@ import { site } from "@/content/site";
 
 /** Title, description, canonical address and social card for one page. */
 export function pageMetadata(path: string, title: string, description: string, article?: { published: string; modified: string }, image?: { url: string; alt: string } | null): Metadata {
-  const images = [{ url: "/opengraph-image.png", alt: "AjoGangan: nine AI-generated portraits beside the words Our people. Our Ajo. Better Organised.", ...image, width: 1200, height: 630 }];
+  const images = [{ url: "/opengraph-image.png", alt: "AjoGangan: nine portraits beside the words Our people. Our Ajo. Better Organised.", ...image, width: 1200, height: 630 }];
   const shared = { siteName: site.name, locale: "en_NG", title, description, url: path, images };
   return {
     title,

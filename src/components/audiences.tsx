@@ -51,7 +51,6 @@ function Example({ index }: { index: number }) {
         </dl>
         </div>
       </div>
-      <p className="mt-3 text-sm">{audiences.exampleNote}</p>
     </>
   );
 }
