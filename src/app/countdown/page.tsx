@@ -15,7 +15,7 @@ export const metadata: Metadata = { title: countdown.title, description: countdo
 export default async function CountdownPage() {
   await connection(); // made fresh for each visit, so it starts from the right second
   return (
-    <main className="flex min-h-svh flex-col overflow-x-clip bg-white">
+    <main className="relative isolate flex min-h-svh flex-col overflow-x-clip bg-white">
       <div className="wrap flex justify-center pt-6 md:pt-8 short:pt-4">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/brand/ajogangan-logo.svg" alt={site.name} width={200} height={72} className="h-auto w-32 md:w-40 short:w-28" />

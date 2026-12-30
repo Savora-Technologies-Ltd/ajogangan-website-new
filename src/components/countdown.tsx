@@ -2,6 +2,7 @@
 
 import { Fragment, useEffect, useState } from "react";
 import { countdown } from "@/content/site";
+import { Fireworks } from "./fireworks";
 
 const two = (n: number) => String(n).padStart(2, "0");
 
@@ -38,6 +39,7 @@ export function Countdown({ startedAt, opensAt, serverNow, app, children }: { st
 
   return (
     <>
+      <Fireworks finale={seconds <= 10} />
       <div className="wrap flex flex-1 flex-col items-center text-center">
         <h1 className="settle mt-7 text-4xl font-bold leading-none tracking-[-0.022em] text-balance md:mt-10 md:text-5xl wide:mt-8 xl:text-6xl short:mt-4 md:short:text-4xl">{countdown.headline}</h1>
         <div role="timer" aria-label={countdown.text} className="mt-7 md:mt-10 wide:mt-8 short:mt-6">
