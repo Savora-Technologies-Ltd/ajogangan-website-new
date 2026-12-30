@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { DownloadButton, WaitlistButton } from "@/components/actions";
+import { AppScreens } from "@/components/app-screens";
+import { AppWalkthrough } from "@/components/app-walkthrough";
 import { Audiences } from "@/components/audiences";
 import { DownloadSection } from "@/components/download-section";
 import { HeroWall } from "@/components/hero-wall";
@@ -41,8 +43,10 @@ export default function Home() {
       <Problem />
       <div className="weave h-10 bg-cloud md:h-14" data-reveal aria-hidden />
       <SavingsRound />
+      <AppScreens />
       <Products />
       <Audiences />
+      <AppWalkthrough />
 
       <section className="bg-cloud">
         <div className="wrap grid gap-14 py-24 md:py-32 lg:grid-cols-[1.15fr_1fr] lg:gap-20">

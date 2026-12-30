@@ -112,6 +112,30 @@ export const audiences = {
   ],
 };
 
+/** TODO: add the real screenshots to public/screens and set `image` to the file name without its ending. Until then a marked empty frame shows, so do not publish. */
+export type Screen = { name: string; shows: string; image?: string };
+
+export const appScreens = {
+  headline: ["See it", "in the app."],
+  text: "Your circle, your contributions and your payouts, on your phone.",
+  items: [
+    { title: "See whose turn is next", text: "Every member and every payout date, in one place.", screen: { name: "Savings circle", shows: "Members, payout order and the current round" } },
+    { title: "Know who has paid", text: "No more chasing messages or checking a notebook.", screen: { name: "Contribution record", shows: "Who has paid, with dates and amounts" } },
+    { title: "Follow every payout", text: "See when it was sent and who received it.", screen: { name: "Payout received", shows: "The payout, or the wallet after it arrives" } },
+    { title: "Save for yourself too", text: "Set a goal and watch it grow.", screen: { name: "Target Savings", shows: "One personal goal and its progress" } },
+  ] as { title: string; text: string; screen: Screen }[],
+};
+
+export const walkthrough = {
+  headline: ["From first invite", "to payout."],
+  items: [
+    { title: "Create a circle", text: "Set the amount, how often everyone pays and the payout order.", screen: { name: "Create a circle", shows: "Amount, frequency and payout order" } },
+    { title: "Invite your people", text: "Send a private link or code to the people you trust.", screen: { name: "Invite members", shows: "The invitation link or code" } },
+    { title: "Contribute", text: "Pay from your wallet when each contribution is due.", screen: { name: "Contribute", shows: "Paying a contribution from the wallet" } },
+    { title: "Get your payout", text: "When your turn comes, the pot goes to your wallet.", screen: { name: "Your payout", shows: "The payout arriving in the wallet" } },
+  ] as { title: string; text: string; screen: Screen }[],
+};
+
 export const security = {
   headline: "Your security is our priority.",
   items: [
